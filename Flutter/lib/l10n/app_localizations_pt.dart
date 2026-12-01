@@ -263,6 +263,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loadInsightTitle => 'Carga';
 
   @override
+  String get rhythmCardLabel => 'RITMO';
+
+  @override
+  String get loadCardLabel => 'CARGA';
+
+  @override
   String get loadSetsShort => 'séries';
 
   @override
@@ -342,7 +348,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'Tem certeza que deseja excluir este cliente? Todos os treinos futuros dele serão removidos.';
+      'Tem certeza que deseja excluir este cliente? Todos os treinos futuros dele serão removidos. Os documentos anexados neste telemóvel também são apagados.';
 
   @override
   String get noClientsTitle => 'SEM CLIENTES';
@@ -988,7 +994,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Carga e repetições da última vez aparecem a cinzento — um alvo a bater, não uma série já registada. Para o histórico só entra o que escreveres tu.';
+      'Carga, repetições e RIR da última vez aparecem a cinzento — um alvo a bater, não uma série já registada. Para o histórico só entra o que escreveres tu.';
 
   @override
   String get instructionExerciseNoteTitle => 'Nota do exercício';
@@ -1331,7 +1337,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionMuscleLoadTrendDesc =>
-      'Toca numa chamada para abrir o gráfico desse grupo. Cada marca é uma semana de calendário, incluindo as vazias, para a descida continuar visível. Mês, ano e todo o tempo mudam a janela. O número na chamada é a média de 28 dias; a marca é o total real dessa semana.';
+      'Toca numa chamada para abrir o gráfico desse grupo. Cada marca é uma semana de calendário com pelo menos uma série com RIR. Semanas sem essas séries ficam de fora. Mês, ano e todo o tempo mudam a janela. O número na chamada é a média de 28 dias; a marca é o total real dessa semana.';
 
   @override
   String get instructionMuscleLoadLineSetsDesc =>
@@ -1390,7 +1396,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'A exportação junta num ficheiro JSON o histórico, a lista de exercícios, os favoritos, as etiquetas de grupo, os clientes e a agenda. A importação mistura o ficheiro com os dados atuais e salta duplicados — nada é apagado. A cópia do treinador está separada da pessoal.';
+      'A exportação junta num ficheiro JSON o histórico, a lista de exercícios, os favoritos, as etiquetas de grupo, os clientes e a agenda. A importação mistura o ficheiro com os dados atuais e salta duplicados — nada é apagado. A cópia do treinador está separada da pessoal. Os documentos anexados ficam só na cópia completa.';
 
   @override
   String get instructionBackupNudgeTitle => 'Lembrete de cópia';
@@ -1415,7 +1421,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionClientProfileDesc =>
-      'Daqui parte a sessão de hoje e abrem-se o progresso, os favoritos e o histórico por mês. A figura da carga está sempre, e o indicador de ritmo junta-se quando há dias de força suficientes. Os dois leem as sessões concluídas deste cliente. Apagar um cliente tira as sessões futuras; os treinos passados ficam para o relatório.';
+      'Daqui parte a sessão de hoje e abrem-se o progresso, os favoritos e o histórico por mês. A figura da carga está sempre, e o indicador de ritmo junta-se quando há dias de força suficientes. Os dois leem as sessões concluídas deste cliente. O ícone de impressão no canto superior direito junta todas as sessões concluídas no menor número de folhas: a data, a hora e a nota, se existir, separam-nas. Apagar um cliente tira as sessões futuras; os treinos passados ficam para o relatório.';
 
   @override
   String get instructionTrainerScheduleTitle => 'Agenda';
@@ -1436,21 +1442,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Para uma data futura podes dispor exercícios e uma nota à frente e guardar sem terminar o treino. Carga e repetições da última vez chegam como pistas cinzentas. Para o histórico só entram as sessões concluídas.';
+      'Para uma data futura podes dispor exercícios e uma nota à frente e guardar sem terminar o treino. Carga, repetições e RIR da última vez chegam como pistas cinzentas. Para o histórico só entram as sessões concluídas.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Repetir o último';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Do perfil do cliente ou com o interruptor ao acrescentar uma sessão no calendário. Se houver só um treino anterior, é esse que se repete. Se houver mais, escolhe entre os últimos cinco: ordenados pela nota, e podes procurar por ela. Copia-se a composição dos exercícios; carga e repetições vêm como pistas cinzentas, não como séries já feitas.';
+      'Do perfil do cliente ou com o interruptor ao acrescentar uma sessão no calendário. Se houver só um treino anterior, é esse que se repete. Se houver mais, escolhe entre os últimos cinco: ordenados pela nota, e podes procurar por ela. Copia-se a composição dos exercícios; carga, repetições e RIR vêm como pistas cinzentas, não como séries já feitas.';
 
   @override
   String get instructionPrintSessionTitle => 'Imprimir a sessão';
 
   @override
   String get instructionPrintSessionDesc =>
-      'Num treino concluído, o ícone de impressão no cabeçalho monta uma folha A4 com a composição e os números do dia. Depois a folha do sistema: impressora, PDF ou envio ao cliente.';
+      'Num treino concluído, o ícone de impressão no cabeçalho monta uma folha A4 com a composição e os números do dia. Na ficha do cliente, o mesmo ícone imprime todas as sessões concluídas de seguida, enchendo cada folha antes da seguinte, e separa-as pela data, hora e nota. Depois a folha do sistema: impressora, PDF ou envio ao cliente.';
 
   @override
   String get instructionImportAthleteTitle => 'Importar histórico de um atleta';
@@ -1468,6 +1474,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get printSessionShareText => 'Sessão IronVibe';
+
+  @override
+  String get printClientHistory => 'Imprimir todas as sessões';
+
+  @override
+  String get printClientHistoryEmpty =>
+      'Ainda não há nada para imprimir. Conclui pelo menos uma sessão.';
+
+  @override
+  String get printClientHistoryShareText => 'Sessões IronVibe';
+
+  @override
+  String get printClientHistoryHeading => 'Todas as sessões';
+
+  @override
+  String printClientHistorySpan(int count, String range) {
+    return '$count · $range';
+  }
 
   @override
   String get rhythmPerWeek => 'por semana';
@@ -1491,7 +1515,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Os teus dados ficam só neste dispositivo. Se o perderes ou o armazenamento falhar, o histórico desaparece. Partilha uma cópia agora ou adia 28 dias.';
+      'Os teus dados ficam só neste dispositivo. Se o perderes ou o armazenamento falhar, o histórico desaparece. Partilha agora uma cópia dos treinos ou adia 28 dias. Os documentos anexados não vão neste ficheiro.';
 
   @override
   String get backupNudgeShare => 'Partilhar';
@@ -1599,7 +1623,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'No menu de partilha abre-se uma folha. Abre-a no Google Sheets ou no Excel, edita-a em casa, descarrega CSV e importa-a aqui. Mantém as colunas de id para os treinos que já estão no telemóvel serem atualizados e não copiados outra vez. A cópia JSON continua a ser a cópia completa.';
+      'No menu de partilha abre-se uma folha. Abre-a no Google Sheets ou no Excel, edita-a em casa, descarrega CSV e importa-a aqui. Mantém as colunas de id para os treinos que já estão no telemóvel serem atualizados e não copiados outra vez. A primeira coluna e as linhas em branco são só sinais. A importação ignora-as. A cópia dos treinos é o diário. Os documentos anexados seguem só na cópia completa.';
 
   @override
   String get sheetExportShare => 'Partilhar folha';
@@ -1647,7 +1671,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'Em Estatísticas podes partilhar uma folha para o Google Sheets ou Excel. Edita as séries em casa, descarrega CSV e importa de volta. Mantém as colunas de id e deixa juntas, por ordem, as linhas de cada exercício. Um treino do ficheiro substitui as suas séries. Os que faltam no ficheiro ficam. O nome, o objetivo e as notas de um cliente vêm da primeira linha preenchida. A nota do exercício e a nota da sessão voltam com o ficheiro. Um ficheiro sem essas colunas não apaga as notas que já estão no telefone. JSON continua a ser a cópia completa.';
+      'Em Estatísticas podes partilhar uma folha para o Google Sheets ou Excel. Edita as séries em casa, descarrega CSV e importa de volta. Mantém as colunas de id e deixa juntas, por ordem, as linhas de cada exercício. Um treino do ficheiro substitui as suas séries. Os que faltam no ficheiro ficam. O nome, o objetivo e as notas de um cliente vêm da primeira linha preenchida. A nota do exercício e a nota da sessão voltam com o ficheiro. Um ficheiro sem essas colunas não apaga as notas que já estão no telefone. A primeira coluna e as linhas em branco são só sinais. A importação ignora-as. A cópia dos treinos é o diário. Os documentos anexados seguem só na cópia completa.';
 
   @override
   String get remindBeforePrefix => 'Avisar';
@@ -1709,4 +1733,74 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'Na véspera de um dia com treinos, às 21:00, a app diz quantas sessões há amanhã e a que horas começa a primeira. Contam os teus treinos futuros e as sessões de clientes. Um alarme fica desligado até o ligares ao escolher a hora — de 10 minutos a 2 horas antes. Se as notificações estiverem desligadas, a app oferece abrir as definições do telefone. Os dois ficam marcados no telefone e não são enviados para lado nenhum.';
+
+  @override
+  String get exportFull => 'CÓPIA COMPLETA';
+
+  @override
+  String get exportFullTitle => 'Cópia completa';
+
+  @override
+  String exportFullBody(String size) {
+    return 'Este arquivo é o diário de treinos mais os documentos anexados ($size). Partilha-o para guardar uma cópia fora do telemóvel. O lembrete a cada quatro semanas continua a enviar a cópia mais pequena, sem documentos.';
+  }
+
+  @override
+  String get exportFullShareText => 'Cópia completa IronVibe';
+
+  @override
+  String get backupPairHint =>
+      'A cópia dos treinos é o diário. A cópia completa acrescenta os documentos anexados.';
+
+  @override
+  String get clientDocumentsTitle => 'DOCUMENTOS';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'Ainda não há ficheiros. Anexa um PDF ou uma foto: composição corporal, análises ou outra coisa deste cliente.';
+
+  @override
+  String get clientDocumentsAttach => 'ANEXAR FICHEIRO';
+
+  @override
+  String get clientDocumentsMissingTitle =>
+      'O ficheiro não está neste telemóvel';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'O nome fica na cópia dos treinos. O documento em si só está na cópia completa.';
+
+  @override
+  String get clientDocumentsTooLarge => 'Este ficheiro tem mais de 32 MB.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Anexa um PDF ou uma imagem.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Nada neste telemóvel consegue abrir este ficheiro.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'Remover este ficheiro?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'Será apagado deste telemóvel.';
+
+  @override
+  String get clientAvatarAdd => 'Adicionar foto';
+
+  @override
+  String get clientAvatarReplace => 'Trocar foto';
+
+  @override
+  String get clientAvatarRemove => 'Remover foto';
+
+  @override
+  String get clientAvatarCrop => 'Enquadramento';
+
+  @override
+  String get clientAvatarRemoveTitle => 'Remover a foto?';
+
+  @override
+  String get clientAvatarRemoveBody => 'A figura volta a aparecer.';
 }

@@ -116,8 +116,9 @@ class IronVibeMuscleWeekPoint {
 
 enum IronVibeMuscleLoadTrendSpan { month, year, all }
 
-/// One point per calendar week, including weeks with no working sets, so a
-/// drop in load stays visible. Weeks run Monday–Sunday and stop at [now].
+/// One point per calendar week that had at least one set with RIR.
+/// Weeks without those sets are left off, so the line is not pulled to zero.
+/// Weeks run Monday–Sunday and stop at [now].
 List<IronVibeMuscleWeekPoint> ironVibeMuscleLoadTrend(
   Iterable<WorkoutLog> history, {
   required IronVibeMuscleGroup group,
@@ -161,18 +162,13 @@ List<IronVibeMuscleWeekPoint> ironVibeMuscleLoadTrend(
       windowStart = byWeek.keys.reduce((a, b) => a.isBefore(b) ? a : b);
   }
 
-  final out = <IronVibeMuscleWeekPoint>[];
-  for (
-    var monday = windowStart;
-    !monday.isAfter(todayMonday);
-    monday = monday.add(const Duration(days: 7))
-  ) {
-    out.add(
-      byWeek[monday] ??
-          IronVibeMuscleWeekPoint(monday: monday, sets: 0, tonnage: 0),
-    );
-  }
-  return out;
+  final mondays = byWeek.keys.where((monday) {
+    return !monday.isBefore(windowStart) && !monday.isAfter(todayMonday);
+  }).toList()..sort();
+  return [
+    for (final monday in mondays)
+      if (byWeek[monday]!.sets > 0) byWeek[monday]!,
+  ];
 }
 
 String ironVibeFormatLoadSets(double setsPerWeek, String locale) {
@@ -206,22 +202,30 @@ class IronVibeMuscleLoadCard extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final pal = IronVibePalette.of(context);
     final plate = Container(
-      padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
       decoration: ironVibeElevatedCardDecoration(pal),
       child: SizedBox(
         height: height,
         width: double.infinity,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: ColoredBox(
-            color: const Color(0xFFF7F4F1),
-            child: Image.asset(
-              kIronVibeMuscleLoadAsset,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.medium,
-              semanticLabel: l.loadInsightTitle,
+        child: Column(
+          children: [
+            ironVibePairCardLabel(l.loadCardLabel, pal),
+            const SizedBox(height: 8),
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: ColoredBox(
+                  color: const Color(0xFFF7F4F1),
+                  child: Image.asset(
+                    kIronVibeMuscleLoadAsset,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.medium,
+                    semanticLabel: l.loadInsightTitle,
+                  ),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -261,7 +265,11 @@ class IronVibeRhythmAndLoadRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: IronVibeRhythmCard(snapshot: rhythm, onTap: onRhythm),
+          child: IronVibeRhythmCard(
+            snapshot: rhythm,
+            onTap: onRhythm,
+            showLabel: true,
+          ),
         ),
         const SizedBox(width: 10),
         Expanded(child: load),

@@ -233,7 +233,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('trend keeps a mark for every week, including empty ones', () {
+  test('trend marks only weeks that had a set with RIR', () {
     final now = DateTime(2026, 11, 7);
     ironVibeExerciseMuscleGroups['CURL'] = IronVibeMuscleGroup.armFlex;
     ironVibeExerciseMuscleGroups['SQUAT'] = IronVibeMuscleGroup.quad;
@@ -265,16 +265,12 @@ void main() {
     );
     expect(all.map((p) => p.monday), [
       DateTime(2026, 10, 12),
-      DateTime(2026, 10, 19),
-      DateTime(2026, 10, 26),
       DateTime(2026, 11, 2),
     ]);
     expect(all[0].sets, 2);
     expect(all[0].tonnage, 20 * 10 + 20 * 8);
-    expect(all[1].sets, 0);
-    expect(all[1].tonnage, 0);
-    expect(all[3].sets, 1);
-    expect(all[3].tonnage, 220);
+    expect(all[1].sets, 1);
+    expect(all[1].tonnage, 220);
 
     final month = ironVibeMuscleLoadTrend(
       history,
@@ -282,9 +278,8 @@ void main() {
       span: IronVibeMuscleLoadTrendSpan.month,
       now: now,
     );
-    expect(month.first.monday, ironVibeLoadWeekMonday(DateTime(2026, 11, 1)));
-    expect(month.last.monday, ironVibeLoadWeekMonday(now));
-    expect(month.map((p) => p.sets), [0, 1]);
+    expect(month.map((p) => p.monday), [DateTime(2026, 11, 2)]);
+    expect(month.single.sets, 1);
 
     final year = ironVibeMuscleLoadTrend(
       history,
@@ -292,8 +287,11 @@ void main() {
       span: IronVibeMuscleLoadTrendSpan.year,
       now: now,
     );
-    expect(year.first.monday, ironVibeLoadWeekMonday(DateTime(2026, 1, 1)));
-    expect(year.singleWhere((p) => p.monday == DateTime(2026, 10, 12)).sets, 2);
+    expect(year.map((p) => p.monday), [
+      DateTime(2026, 10, 12),
+      DateTime(2026, 11, 2),
+    ]);
+    expect(year.first.sets, 2);
 
     final squat = ironVibeMuscleLoadTrend(
       history,

@@ -29,6 +29,14 @@ subprojects {
             patch.copyTo(dest, overwrite = true)
         }
     }
+    if (name == "image_cropper") {
+        // The plugin still compiles against API 33, but its AndroidX deps need 34+.
+        afterEvaluate {
+            extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
+                compileSdk = 36
+            }
+        }
+    }
 }
 
 tasks.register<Delete>("clean") {

@@ -964,35 +964,16 @@ class _TrainerScreenState extends State<TrainerScreen> {
               ),
             ),
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 16,
-                ),
-                child: TextButton(
-                  onPressed: _pickMonthYear,
-                  style: TextButton.styleFrom(
-                    foregroundColor: pal.textPrimary,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 16,
-                    ),
-                  ),
-                  child: Text(
+              child: ironVibeCalendarMonthButton(
+                context: context,
+                label:
                     '${_monthNames(context)[_focusedMonth.month - 1]} ${_focusedMonth.year}',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
-                      color: pal.textPrimary,
-                    ),
-                  ),
-                ),
+                onPressed: _pickMonthYear,
               ),
             ),
             SliverToBoxAdapter(child: _buildCalendar()),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1052,24 +1033,11 @@ class _TrainerScreenState extends State<TrainerScreen> {
   }
 
   Widget _buildCalendar() {
-    final pal = IronVibePalette.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Center(
-        child: Container(
-          width: kIronVibeCalendarGridWidth,
-          clipBehavior: Clip.antiAlias,
-          decoration: ironVibeElevatedCardDecoration(pal),
-          child: SizedBox(
-            height: kIronVibeCalendarGridHeight,
-            child: _IronVibeMonthPageView(
-              month: _focusedMonth,
-              onMonthChanged: _onCalendarMonthChanged,
-              monthBuilder: (context, month) => _calendarGridForMonth(month),
-            ),
-          ),
-        ),
-      ),
+    return ironVibeCalendarCard(
+      context: context,
+      month: _focusedMonth,
+      onMonthChanged: _onCalendarMonthChanged,
+      monthBuilder: (context, month) => _calendarGridForMonth(month),
     );
   }
 
@@ -1101,7 +1069,9 @@ class _TrainerScreenState extends State<TrainerScreen> {
 
         return _ironVibeCalendarDayCell(
           context,
+          key: ValueKey(date),
           day: day,
+          isWeekend: date.weekday >= DateTime.saturday,
           isSelected: isSelected,
           hasMark: hasSession,
           onTap: () {
@@ -2393,6 +2363,8 @@ class _ClientListScreenState extends State<ClientListScreen> {
                     TextField(
                       autofocus: true,
                       textInputAction: TextInputAction.next,
+                      textCapitalization: TextCapitalization.words,
+                      inputFormatters: [_PersonNameInputFormatter()],
                       style: TextStyle(color: pal.textPrimary),
                       decoration: InputDecoration(
                         labelText: l.clientName,
@@ -2408,6 +2380,8 @@ class _ClientListScreenState extends State<ClientListScreen> {
                     const SizedBox(height: 12),
                     TextField(
                       textInputAction: TextInputAction.done,
+                      textCapitalization: TextCapitalization.words,
+                      inputFormatters: [_PersonNameInputFormatter()],
                       style: TextStyle(color: pal.textPrimary),
                       decoration: InputDecoration(
                         labelText: l.clientLastName,
@@ -2456,8 +2430,10 @@ class _ClientListScreenState extends State<ClientListScreen> {
                 ),
                 TextButton(
                   onPressed: () {
-                    final trimmed = name.trim();
-                    final trimmedLast = lastName.trim();
+                    final trimmed = ironVibeCapitalizePersonName(name.trim());
+                    final trimmedLast = ironVibeCapitalizePersonName(
+                      lastName.trim(),
+                    );
                     if (trimmed.isEmpty) return;
                     if (trimmedLast.isEmpty) {
                       setLocal(() => error = l.clientLastNameRequired);
@@ -2653,6 +2629,13 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
   late TextEditingController _notesController;
   late TextEditingController _lastNameController;
   String? _lastNameError;
+  bool _printHistoryBusy = false;
+  bool _attachBusy = false;
+  bool _attachmentsScanned = false;
+  Set<String> _presentAttachmentIds = {};
+  File? _avatarFile;
+  int _avatarStamp = 0;
+  bool _avatarBusy = false;
 
   @override
   void initState() {
@@ -2664,8 +2647,505 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
     _lastNameController = TextEditingController(text: widget.client.lastName);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await ironVibePurgeExpiredUnloggedTrainerSessionsAndSave();
+      await _refreshAttachmentPresence();
       if (mounted) setState(() {});
     });
+  }
+
+  Future<void> _refreshAttachmentPresence() async {
+    final clientId = widget.client.id?.trim();
+    final present = <String>{};
+    File? avatar;
+    var avatarStamp = 0;
+    if (clientId != null && ironVibeStorageIdOk(clientId)) {
+      for (final attachment in widget.client.attachments) {
+        final file = await ironVibeClientAttachmentFile(clientId, attachment);
+        if (await file.exists()) present.add(attachment.id);
+      }
+      final photo = await ironVibeClientAvatarFile(clientId);
+      if (await photo.exists()) {
+        avatar = photo;
+        avatarStamp = (await photo.lastModified()).millisecondsSinceEpoch;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _presentAttachmentIds = present;
+      _attachmentsScanned = true;
+      _avatarFile = avatar;
+      _avatarStamp = avatarStamp;
+    });
+  }
+
+  Future<void> _onAvatarTap() async {
+    if (_avatarBusy) return;
+    if (_avatarFile == null) {
+      await _pickClientAvatar();
+      return;
+    }
+    final l = AppLocalizations.of(context)!;
+    final pal = IronVibePalette.of(context);
+    final action = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: pal.dialog,
+        shape: ironVibeDialogShape(pal),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'replace'),
+              child: Text(
+                l.clientAvatarReplace,
+                style: TextStyle(color: pal.textPrimary),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, 'remove'),
+              child: Text(
+                l.clientAvatarRemove,
+                style: const TextStyle(color: Colors.redAccent),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    if (action == 'replace') {
+      await _pickClientAvatar();
+    } else if (action == 'remove') {
+      await _removeClientAvatar();
+    }
+  }
+
+  Future<void> _pickClientAvatar() async {
+    if (_avatarBusy) return;
+    setState(() => _avatarBusy = true);
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 95,
+      );
+      if (picked == null || !mounted) return;
+      final l = AppLocalizations.of(context)!;
+      final cropped = await ImageCropper().cropImage(
+        sourcePath: picked.path,
+        maxWidth: 512,
+        maxHeight: 512,
+        compressFormat: ImageCompressFormat.jpg,
+        compressQuality: 85,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: l.clientAvatarCrop,
+            cropStyle: CropStyle.circle,
+            lockAspectRatio: true,
+            hideBottomControls: true,
+          ),
+          IOSUiSettings(
+            title: l.clientAvatarCrop,
+            cropStyle: CropStyle.circle,
+            aspectRatioLockEnabled: true,
+            resetAspectRatioEnabled: false,
+          ),
+        ],
+      );
+      if (cropped == null || !mounted) return;
+      final clientId = widget.client.id?.trim();
+      if (clientId == null || clientId.isEmpty) {
+        widget.client.id = ironVibeNewEntityId();
+      }
+      final id = widget.client.id!;
+      await ironVibeSaveClientAvatar(clientId: id, sourcePath: cropped.path);
+      final saved = await ironVibeClientAvatarFile(id);
+      await FileImage(saved).evict();
+      await DataService.saveData();
+      await _refreshAttachmentPresence();
+    } finally {
+      if (mounted) setState(() => _avatarBusy = false);
+    }
+  }
+
+  Future<void> _removeClientAvatar() async {
+    final pal = IronVibePalette.of(context);
+    final l = AppLocalizations.of(context)!;
+    final remove = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: pal.dialog,
+        shape: ironVibeDialogShape(pal),
+        title: Text(
+          l.clientAvatarRemoveTitle,
+          style: TextStyle(
+            color: pal.textPrimary,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          l.clientAvatarRemoveBody,
+          style: TextStyle(color: pal.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel, style: TextStyle(color: pal.textMuted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              l.clientAvatarRemove,
+              style: const TextStyle(
+                color: Colors.redAccent,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (remove != true || !mounted) return;
+    final file = _avatarFile;
+    await ironVibeDeleteClientAvatar(widget.client.id);
+    if (file != null) await FileImage(file).evict();
+    await _refreshAttachmentPresence();
+  }
+
+  Widget _clientAvatar(AppLocalizations l) {
+    final photo = _avatarFile;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Center(
+        child: Semantics(
+          button: true,
+          label: photo == null ? l.clientAvatarAdd : l.clientAvatarReplace,
+          child: GestureDetector(
+            onTap: _avatarBusy ? null : _onAvatarTap,
+            child: ClipOval(
+              child: SizedBox(
+                width: 76,
+                height: 76,
+                child: _avatarBusy
+                    ? const ColoredBox(
+                        color: Color(0xFFD5DCE8),
+                        child: Center(
+                          child: SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                      )
+                    : photo == null
+                    ? SvgPicture.asset(
+                        'assets/avatar_placeholder.svg',
+                        fit: BoxFit.cover,
+                      )
+                    : Image.file(
+                        photo,
+                        key: ValueKey(_avatarStamp),
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _attachClientDocuments() async {
+    if (_attachBusy) return;
+    final l = AppLocalizations.of(context)!;
+    setState(() => _attachBusy = true);
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        allowMultiple: true,
+        type: FileType.custom,
+        allowedExtensions: ironVibeClientAttachmentExtensions.toList(),
+        withData: false,
+      );
+      if (result == null || !mounted) return;
+      final clientId = widget.client.id?.trim();
+      if (clientId == null || clientId.isEmpty) {
+        widget.client.id = ironVibeNewEntityId();
+      }
+      var unsupported = false;
+      var tooLarge = false;
+      var unreadable = false;
+      var added = 0;
+      for (final file in result.files) {
+        final path = file.path;
+        if (path == null || path.isEmpty) {
+          unreadable = true;
+          continue;
+        }
+        final stored = await ironVibeStoreClientAttachment(
+          client: widget.client,
+          sourcePath: path,
+          displayName: file.name,
+        );
+        final attachment = stored.attachment;
+        if (attachment != null) {
+          widget.client.attachments.add(attachment);
+          added++;
+          continue;
+        }
+        final issue = stored.issue;
+        if (issue == IronVibeAttachmentStoreIssue.tooLarge) {
+          tooLarge = true;
+        } else if (issue == IronVibeAttachmentStoreIssue.unsupported) {
+          unsupported = true;
+        } else {
+          unreadable = true;
+        }
+      }
+      if (added > 0) await DataService.saveData();
+      if (!mounted) return;
+      final message = tooLarge
+          ? l.clientDocumentsTooLarge
+          : unsupported
+          ? l.clientDocumentsUnsupported
+          : unreadable
+          ? l.importFileAccessError
+          : null;
+      if (message != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(message),
+            backgroundColor: Colors.redAccent,
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      }
+      await _refreshAttachmentPresence();
+    } finally {
+      if (mounted) setState(() => _attachBusy = false);
+    }
+  }
+
+  Future<void> _openClientDocument(ClientAttachment attachment) async {
+    final clientId = widget.client.id?.trim();
+    if (clientId == null) return;
+    final file = await ironVibeClientAttachmentFile(clientId, attachment);
+    final exists = await file.exists();
+    if (!mounted) return;
+    if (!exists) {
+      final pal = IronVibePalette.of(context);
+      final l = AppLocalizations.of(context)!;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: pal.dialog,
+          shape: ironVibeDialogShape(pal),
+          title: Text(
+            l.clientDocumentsMissingTitle,
+            style: TextStyle(
+              color: pal.textPrimary,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: Text(
+            l.clientDocumentsMissingBody,
+            style: TextStyle(color: pal.textSecondary, height: 1.35),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l.ok, style: TextStyle(color: pal.textPrimary)),
+            ),
+          ],
+        ),
+      );
+      await _refreshAttachmentPresence();
+      return;
+    }
+    if (ironVibeAttachmentPreviewsInApp(attachment.ext)) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => IronVibeClientDocumentImagePage(
+            file: file,
+            title: attachment.name,
+          ),
+        ),
+      );
+      return;
+    }
+    final opened = await OpenFilex.open(file.path, type: attachment.mime);
+    if (!mounted) return;
+    if (opened.type != ResultType.done) {
+      final l = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l.clientDocumentsOpenFailed),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    }
+  }
+
+  Future<void> _deleteClientDocument(ClientAttachment attachment) async {
+    final pal = IronVibePalette.of(context);
+    final l = AppLocalizations.of(context)!;
+    final remove = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: pal.dialog,
+        shape: ironVibeDialogShape(pal),
+        title: Text(
+          l.clientDocumentsDeleteTitle,
+          style: TextStyle(
+            color: pal.textPrimary,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          l.clientDocumentsDeleteBody,
+          style: TextStyle(color: pal.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel, style: TextStyle(color: pal.textMuted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              l.delete,
+              style: const TextStyle(
+                color: Colors.red,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (remove != true || !mounted) return;
+    final clientId = widget.client.id?.trim();
+    if (clientId != null) {
+      await ironVibeDeleteStoredAttachment(clientId, attachment);
+    }
+    widget.client.attachments.removeWhere((item) => item.id == attachment.id);
+    await DataService.saveData();
+    await _refreshAttachmentPresence();
+  }
+
+  List<Widget> _clientDocumentSection(
+    BuildContext context,
+    IronVibePalette pal,
+    AppLocalizations l,
+  ) {
+    final rows = <Widget>[
+      _ironVibeTrainerSectionTitle(context, l.clientDocumentsTitle),
+      const SizedBox(height: 10),
+    ];
+    if (widget.client.attachments.isEmpty) {
+      rows.add(
+        Text(
+          l.clientDocumentsEmpty,
+          style: TextStyle(color: pal.textMuted, height: 1.35),
+        ),
+      );
+    } else {
+      for (final attachment in widget.client.attachments) {
+        final present = _presentAttachmentIds.contains(attachment.id);
+        final missing = _attachmentsScanned && !present;
+        final subtitle = missing
+            ? l.clientDocumentsMissingTitle
+            : '${ironVibeFormatByteSize(attachment.size)} · ${ironVibeFormatAttachmentDate(attachment.addedAt)}';
+        rows.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: pal.inputFill,
+              borderRadius: BorderRadius.circular(kIronVibeRadiusField),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(kIronVibeRadiusField),
+                onTap: () => _openClientDocument(attachment),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+                  child: Row(
+                    children: [
+                      Icon(
+                        attachment.ext == 'pdf'
+                            ? Icons.picture_as_pdf_outlined
+                            : Icons.image_outlined,
+                        color: pal.iconPrimary,
+                        size: 22,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              attachment.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: pal.textPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              subtitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: missing
+                                    ? Colors.orangeAccent
+                                    : pal.textMuted,
+                                fontSize: 12,
+                                height: 1.3,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => _deleteClientDocument(attachment),
+                        icon: Icon(
+                          Icons.delete_outline,
+                          color: pal.textMuted,
+                          size: 20,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+    rows.add(const SizedBox(height: 12));
+    if (_attachBusy) {
+      rows.add(
+        const Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    } else {
+      rows.add(
+        SteelButton(
+          text: l.clientDocumentsAttach,
+          icon: Icons.attach_file_rounded,
+          width: double.infinity,
+          onPressed: _attachClientDocuments,
+        ),
+      );
+    }
+    return rows;
   }
 
   @override
@@ -2687,7 +3167,7 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
   }
 
   void _saveChanges() {
-    final last = _lastNameController.text.trim();
+    final last = ironVibeCapitalizePersonName(_lastNameController.text.trim());
     final others = clients.where((c) => !identical(c, widget.client));
     if (ironVibeClientNameTaken(
       widget.client.name,
@@ -2698,6 +3178,17 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
         () => _lastNameError = AppLocalizations.of(context)!.clientNameTaken,
       );
       return;
+    }
+    final previous = _lastNameController.text;
+    final shown = ironVibeCapitalizePersonName(previous);
+    if (shown != previous) {
+      final selection = _lastNameController.selection;
+      _lastNameController.value = TextEditingValue(
+        text: shown,
+        selection: shown.length == previous.length && selection.isValid
+            ? selection
+            : TextSelection.collapsed(offset: shown.length),
+      );
     }
     setState(() {
       _lastNameError = null;
@@ -2807,6 +3298,12 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                     await DataService.clearActiveWorkoutDraft();
                   }
                   await DataService.saveData();
+                  try {
+                    await ironVibeDeleteClientAvatar(widget.client.id);
+                    await ironVibeDeleteStoredClientFiles(widget.client.id);
+                  } catch (e) {
+                    debugPrint('Client file delete failed: $e');
+                  }
                 }());
                 Navigator.pop(ctx);
                 Navigator.pop(context);
@@ -2919,6 +3416,34 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _printClientHistory() async {
+    if (_printHistoryBusy) return;
+    _printHistoryBusy = true;
+    try {
+      final l = AppLocalizations.of(context)!;
+      final history = ironVibeSessionsForClientHistoryPrint(widget.client);
+      if (ironVibeClientHistoryPrintBlocks(history).isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l.printClientHistoryEmpty),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+        return;
+      }
+      await ironVibeShareClientHistoryPdf(
+        context,
+        clientLabel: ironVibeClientDisplayName(
+          widget.client.name,
+          lastName: _lastNameController.text,
+        ),
+        sessions: history,
+      );
+    } finally {
+      _printHistoryBusy = false;
+    }
+  }
+
   String _trainerHistoryMonthKey(BuildContext context, DateTime dt) {
     final l = AppLocalizations.of(context)!;
     final months = [
@@ -3011,11 +3536,18 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                   icon: Icons.arrow_back,
                   onPressed: () => Navigator.maybePop(context),
                 ),
+                trailing: _ironVibeHeaderIconButton(
+                  context,
+                  icon: Icons.print_outlined,
+                  tooltip: l.printClientHistory,
+                  onPressed: _printClientHistory,
+                ),
               ),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                   children: [
+                    _clientAvatar(l),
                     Text(
                       ironVibeClientDisplayName(
                         widget.client.name,
@@ -3144,6 +3676,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                     const SizedBox(height: 10),
                     TextField(
                       controller: _lastNameController,
+                      textCapitalization: TextCapitalization.words,
+                      inputFormatters: [_PersonNameInputFormatter()],
                       style: TextStyle(color: pal.textPrimary),
                       decoration: _fieldDecoration(
                         pal,
@@ -3233,6 +3767,8 @@ class _ClientProfileScreenState extends State<ClientProfileScreen> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 28),
+                    ..._clientDocumentSection(context, pal, l),
                     const SizedBox(height: 28),
                     _ironVibeTrainerSectionTitle(
                       context,

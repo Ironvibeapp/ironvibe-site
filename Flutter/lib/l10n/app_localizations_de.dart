@@ -263,6 +263,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loadInsightTitle => 'Belastung';
 
   @override
+  String get rhythmCardLabel => 'RHYTHMUS';
+
+  @override
+  String get loadCardLabel => 'BELASTUNG';
+
+  @override
   String get loadSetsShort => 'Sätze';
 
   @override
@@ -342,7 +348,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt.';
+      'Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt. Angehängte Dokumente auf diesem Telefon werden ebenfalls gelöscht.';
 
   @override
   String get noClientsTitle => 'KEINE KUNDEN';
@@ -991,7 +997,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Gewicht und Wiederholungen vom letzten Mal stehen grau da — als Ziel, das du überbieten sollst, nicht als eingetragener Satz. In den Verlauf kommen nur Zahlen, die du selbst tippst.';
+      'Gewicht, Wiederholungen und RIR vom letzten Mal stehen grau da — als Ziel, das du überbieten sollst, nicht als eingetragener Satz. In den Verlauf kommen nur Zahlen, die du selbst tippst.';
 
   @override
   String get instructionExerciseNoteTitle => 'Übungsnotiz';
@@ -1334,7 +1340,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionMuscleLoadTrendDesc =>
-      'Tippe auf eine Beschriftung, dann öffnet sich das Diagramm dieser Gruppe. Jede Markierung ist eine Kalenderwoche, auch leere, damit ein Rückgang sichtbar bleibt. Monat, Jahr und gesamte Zeit wechseln das Fenster. Die Zahl an der Beschriftung ist der 28-Tage-Schnitt, die Markierung die tatsächliche Summe dieser Woche.';
+      'Tippe auf eine Beschriftung, dann öffnet sich das Diagramm dieser Gruppe. Jede Markierung ist eine Kalenderwoche mit mindestens einem Satz mit RIR. Wochen ohne solche Sätze fehlen. Monat, Jahr und gesamte Zeit wechseln das Fenster. Die Zahl an der Beschriftung ist der 28-Tage-Schnitt, die Markierung die tatsächliche Summe dieser Woche.';
 
   @override
   String get instructionMuscleLoadLineSetsDesc =>
@@ -1393,7 +1399,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt.';
+      'Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt. Angehängte Dokumente stecken nur in der vollständigen Sicherung.';
 
   @override
   String get instructionBackupNudgeTitle => 'Erinnerung an die Kopie';
@@ -1418,7 +1424,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionClientProfileDesc =>
-      'Von hier startet die heutige Einheit, und hier liegen Fortschritt, Favoriten und Verlauf nach Monat. Die Figur der Belastung ist immer da, die Rhythmusanzeige kommt dazu, sobald genug Krafttage da sind. Beide lesen die abgeschlossenen Einheiten dieses Kunden. Wird ein Kunde gelöscht, entfallen künftige Einheiten; vergangene Trainings bleiben für die Auswertung.';
+      'Von hier startet die heutige Einheit, und hier liegen Fortschritt, Favoriten und Verlauf nach Monat. Die Figur der Belastung ist immer da, die Rhythmusanzeige kommt dazu, sobald genug Krafttage da sind. Beide lesen die abgeschlossenen Einheiten dieses Kunden. Das Drucksymbol oben rechts setzt alle abgeschlossenen Einheiten auf so wenige Blätter, wie sie fassen: Datum, Uhrzeit und Notiz, falls vorhanden, trennen sie. Wird ein Kunde gelöscht, entfallen künftige Einheiten; vergangene Trainings bleiben für die Auswertung.';
 
   @override
   String get instructionTrainerScheduleTitle => 'Plan';
@@ -1439,21 +1445,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Für ein zukünftiges Datum kannst du Übungen und Notiz vorab setzen und speichern, ohne das Training zu beenden. Letzte Gewichte und Wiederholungen kommen als graue Hinweise. In den Verlauf kommen nur abgeschlossene Einheiten.';
+      'Für ein zukünftiges Datum kannst du Übungen und Notiz vorab setzen und speichern, ohne das Training zu beenden. Letzte Gewichte, Wiederholungen und RIR kommen als graue Hinweise. In den Verlauf kommen nur abgeschlossene Einheiten.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Letztes wiederholen';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Aus dem Kundenprofil oder per Schalter beim Hinzufügen im Kalender. Gibt es nur ein vergangenes Training, wird dieses wiederholt. Bei mehreren wählst du aus den letzten fünf: sortiert nach der Notiz, und danach lässt sich auch suchen. Kopiert wird die Übungsauswahl; Gewicht und Wiederholungen kommen als graue Hinweise, nicht als fertige Sätze.';
+      'Aus dem Kundenprofil oder per Schalter beim Hinzufügen im Kalender. Gibt es nur ein vergangenes Training, wird dieses wiederholt. Bei mehreren wählst du aus den letzten fünf: sortiert nach der Notiz, und danach lässt sich auch suchen. Kopiert wird die Übungsauswahl; Gewicht, Wiederholungen und RIR kommen als graue Hinweise, nicht als fertige Sätze.';
 
   @override
   String get instructionPrintSessionTitle => 'Einheit drucken';
 
   @override
   String get instructionPrintSessionDesc =>
-      'Im abgeschlossenen Training baut das Druck-Symbol in der Kopfzeile ein A4-Blatt mit Ablauf und Zahlen des Tages. Danach das Systemfenster: Drucker, PDF oder Versand an den Kunden.';
+      'Im abgeschlossenen Training baut das Druck-Symbol in der Kopfzeile ein A4-Blatt mit Ablauf und Zahlen des Tages. Auf der Kundenkarte druckt dasselbe Symbol alle abgeschlossenen Einheiten nacheinander und füllt jedes Blatt, bevor das nächste beginnt; Datum, Uhrzeit und Notiz trennen sie. Danach das Systemfenster: Drucker, PDF oder Versand an den Kunden.';
 
   @override
   String get instructionImportAthleteTitle => 'Athletenverlauf importieren';
@@ -1471,6 +1477,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get printSessionShareText => 'IronVibe-Einheit';
+
+  @override
+  String get printClientHistory => 'Alle Einheiten drucken';
+
+  @override
+  String get printClientHistoryEmpty =>
+      'Noch nichts zu drucken. Schließe mindestens eine Einheit ab.';
+
+  @override
+  String get printClientHistoryShareText => 'IronVibe-Einheiten';
+
+  @override
+  String get printClientHistoryHeading => 'Alle Einheiten';
+
+  @override
+  String printClientHistorySpan(int count, String range) {
+    return '$count · $range';
+  }
 
   @override
   String get rhythmPerWeek => 'pro Woche';
@@ -1494,7 +1518,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Kopie oder verschiebe die Erinnerung um 28 Tage.';
+      'Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Trainingssicherung oder verschiebe die Erinnerung um 28 Tage. Angehängte Dokumente sind in dieser Datei nicht enthalten.';
 
   @override
   String get backupNudgeShare => 'Teilen';
@@ -1602,7 +1626,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die JSON-Sicherung bleibt die vollständige Kopie.';
+      'Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.';
 
   @override
   String get sheetExportShare => 'Tabelle teilen';
@@ -1651,7 +1675,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. JSON bleibt die vollständige Sicherung.';
+      'Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.';
 
   @override
   String get remindBeforePrefix => 'Benachrichtigung';
@@ -1714,4 +1738,75 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'Am Abend vor einem Tag mit Trainings, um 21:00, sagt die App, wie viele Einheiten morgen sind und wann die erste beginnt. Eigene künftige Trainings und Kundeneinheiten zählen beide. Ein eigener Wecker bleibt aus, bis du ihn beim Wählen der Uhrzeit einschaltest — von 10 Minuten bis 2 Stunden vorher. Sind Mitteilungen aus, bietet die App an, die Telefoneinstellungen zu öffnen. Beides wird auf dem Telefon geplant und nirgendwohin geschickt.';
+
+  @override
+  String get exportFull => 'VOLLSTÄNDIGE SICHERUNG';
+
+  @override
+  String get exportFullTitle => 'Vollständige Sicherung';
+
+  @override
+  String exportFullBody(String size) {
+    return 'Dieses Archiv ist das Trainingsprotokoll plus angehängte Dokumente ($size). Teile es, damit eine Kopie nicht nur auf dem Telefon liegt. Die Erinnerung alle vier Wochen schickt weiter die kleinere Trainingssicherung.';
+  }
+
+  @override
+  String get exportFullShareText => 'Vollständige IronVibe-Sicherung';
+
+  @override
+  String get backupPairHint =>
+      'Die Trainingssicherung ist das Protokoll. Die vollständige Sicherung fügt angehängte Dokumente hinzu.';
+
+  @override
+  String get clientDocumentsTitle => 'DOKUMENTE';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'Noch keine Dateien. Hänge ein PDF oder ein Foto an — Körperanalyse, Laborwerte oder etwas anderes zu diesem Kunden.';
+
+  @override
+  String get clientDocumentsAttach => 'DATEI ANHÄNGEN';
+
+  @override
+  String get clientDocumentsMissingTitle =>
+      'Datei ist nicht auf diesem Telefon';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'Der Name bleibt in der Trainingssicherung. Die Datei selbst ist nur in der vollständigen Sicherung.';
+
+  @override
+  String get clientDocumentsTooLarge => 'Diese Datei ist größer als 32 MB.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Hänge ein PDF oder ein Bild an.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Auf diesem Telefon kann keine App diese Datei öffnen.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'Datei entfernen?';
+
+  @override
+  String get clientDocumentsDeleteBody =>
+      'Sie wird von diesem Telefon gelöscht.';
+
+  @override
+  String get clientAvatarAdd => 'Foto hinzufügen';
+
+  @override
+  String get clientAvatarReplace => 'Foto ersetzen';
+
+  @override
+  String get clientAvatarRemove => 'Foto entfernen';
+
+  @override
+  String get clientAvatarCrop => 'Ausschnitt';
+
+  @override
+  String get clientAvatarRemoveTitle => 'Foto entfernen?';
+
+  @override
+  String get clientAvatarRemoveBody => 'Danach ist wieder die Figur zu sehen.';
 }

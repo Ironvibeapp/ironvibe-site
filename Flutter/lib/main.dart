@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:uuid/uuid.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdf/pdf.dart';
@@ -24,12 +28,14 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'dart:ui' as ui;
 import 'l10n/app_localizations.dart';
+import 'src/iron_vibe_zip_store.dart';
 import 'src/timer_sound_player.dart';
 import 'src/workout_timer_controller.dart';
 
 part 'src/iron_vibe_part_core.dart';
 part 'src/iron_vibe_part_theme.dart';
 part 'src/iron_vibe_part_models.dart';
+part 'src/iron_vibe_part_client_files.dart';
 part 'src/iron_vibe_part_muscle_groups.dart';
 part 'src/iron_vibe_part_widgets.dart';
 part 'src/iron_vibe_part_progress.dart';

@@ -260,6 +260,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadInsightTitle => 'Muscle load';
 
   @override
+  String get rhythmCardLabel => 'RHYTHM';
+
+  @override
+  String get loadCardLabel => 'LOAD';
+
+  @override
   String get loadSetsShort => 'sets';
 
   @override
@@ -339,7 +345,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'Are you sure you want to delete this client? All their future workouts will be removed.';
+      'Are you sure you want to delete this client? All their future workouts will be removed. Documents attached on this phone are deleted too.';
 
   @override
   String get noClientsTitle => 'NO CLIENTS';
@@ -985,7 +991,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Last time\'s weight and reps show in grey — a target to beat, not a logged set. Only numbers you type yourself go into history.';
+      'Last time\'s weight, reps, and RIR show in grey — a target to beat, not a logged set. Only numbers you type yourself go into history.';
 
   @override
   String get instructionExerciseNoteTitle => 'Exercise note';
@@ -1326,7 +1332,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionMuscleLoadTrendDesc =>
-      'Tap a callout to open that group\'s chart. Each mark is one calendar week, including empty weeks, so a drop stays visible. Month, year, and all time change the window. The number on the callout is the 28-day average; a mark is that week\'s actual total.';
+      'Tap a callout to open that group\'s chart. Each mark is a calendar week with at least one set that has RIR. Weeks without those sets stay off the chart. Month, year, and all time change the window. The number on the callout is the 28-day average; a mark is that week\'s actual total.';
 
   @override
   String get instructionMuscleLoadLineSetsDesc =>
@@ -1385,14 +1391,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'Export packs history, the exercise list, favorites, group tags, clients, and the schedule into one JSON file. Import merges the file into current data and skips duplicates — nothing is wiped. A coach backup is separate from a personal one.';
+      'There are two backups. The workout backup is one JSON file: history, exercises, favorites, group tags, clients, the schedule, and the names of attached documents — not the documents themselves. The full backup is a zip of that journal plus the files. Import merges either file into current data and skips duplicates — nothing is wiped. A coach backup is separate from a personal one.';
 
   @override
   String get instructionBackupNudgeTitle => 'Backup reminder';
 
   @override
   String get instructionBackupNudgeDesc =>
-      'Data lives on this device only: no accounts, no cloud. Every four weeks the app offers to save a copy — if the phone is lost, history comes back only from that file.';
+      'Data lives on this device only: no accounts, no cloud. Every four weeks the app offers to share a workout backup — if the phone is lost, history comes back only from a file you saved. Attached documents are not in that reminder; they travel only in a full backup.';
 
   @override
   String get instructionTrainerIntro =>
@@ -1403,14 +1409,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionClientsDesc =>
-      'A list with the goal, last session, and next session. The card holds goal, weight, height, and private coach notes. The name is set at creation and cannot be changed later.';
+      'A list with the goal, last session, and next session. The card holds goal, weight, height, private coach notes, and attached documents (a PDF or a photo). Documents stay on this phone until you share a full backup. The name is set at creation and cannot be changed later.';
 
   @override
   String get instructionClientProfileTitle => 'Client profile';
 
   @override
   String get instructionClientProfileDesc =>
-      'Today\'s session starts here, along with progress, favorites, and history by month. The muscle-load figure is here, and the rhythm gauge joins it once there are enough strength days. Both read this client\'s finished sessions. Deleting a client removes future sessions; past workouts stay for reporting.';
+      'Today\'s session starts here, along with progress, favorites, and history by month. The muscle-load figure is here, and the rhythm gauge joins it once there are enough strength days. Both read this client\'s finished sessions. The print icon in the top corner lays every finished session onto as few sheets as they fit, each marked with the date, time, and note. Deleting a client removes future sessions; past workouts stay for reporting.';
 
   @override
   String get instructionTrainerScheduleTitle => 'Schedule';
@@ -1431,21 +1437,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'For a future date you can lay out exercises and a note in advance and save without finishing the workout. Last weights and reps arrive as grey hints. Only finished sessions go into history.';
+      'For a future date you can lay out exercises and a note in advance and save without finishing the workout. Last weights, reps, and RIR arrive as grey hints. Only finished sessions go into history.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Repeat last';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'From the client profile, or as a switch when adding a session on the calendar. One past workout is repeated as-is. If there are more, pick from the last five: they are sorted by the note, and you can search that note. The exercise list is copied; weights and reps come as grey hints, not as finished sets.';
+      'From the client profile, or as a switch when adding a session on the calendar. One past workout is repeated as-is. If there are more, pick from the last five: they are sorted by the note, and you can search that note. The exercise list is copied; weights, reps, and RIR come as grey hints, not as finished sets.';
 
   @override
   String get instructionPrintSessionTitle => 'Print a session';
 
   @override
   String get instructionPrintSessionDesc =>
-      'On a finished workout, the print icon in the header builds an A4 sheet with that day\'s line-up and numbers. Then the system sheet: printer, PDF, or send to the client.';
+      'On a finished workout, the print icon in the header builds an A4 sheet with that day\'s line-up and numbers. On the client profile, the same icon prints every finished session one after another, filling each sheet before the next, and marks each one with the date, time, and note. Then the system sheet: printer, PDF, or send to the client.';
 
   @override
   String get instructionImportAthleteTitle => 'Import an athlete\'s history';
@@ -1462,6 +1468,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get printSessionShareText => 'IronVibe session';
+
+  @override
+  String get printClientHistory => 'Print all sessions';
+
+  @override
+  String get printClientHistoryEmpty =>
+      'Nothing to print yet. Finish at least one session.';
+
+  @override
+  String get printClientHistoryShareText => 'IronVibe sessions';
+
+  @override
+  String get printClientHistoryHeading => 'All sessions';
+
+  @override
+  String printClientHistorySpan(int count, String range) {
+    return '$count · $range';
+  }
 
   @override
   String get rhythmPerWeek => 'per week';
@@ -1485,7 +1509,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Your data lives only on this device. If it is lost or storage fails, that history is gone. Share a copy now, or postpone for 28 days.';
+      'Your data lives only on this device. If it is lost or storage fails, that history is gone. Share a workout backup now, or postpone for 28 days. Attached documents are not in this file — they go out only with a full backup.';
 
   @override
   String get backupNudgeShare => 'Share';
@@ -1593,7 +1617,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'A spreadsheet opens in the share menu. Open it in Google Sheets or Excel, edit it at home, then download CSV and import it here. Keep the id columns so workouts already on the phone update instead of being copied again. The JSON backup is still the full copy.';
+      'A spreadsheet opens in the share menu. Open it in Google Sheets or Excel, edit it at home, then download CSV and import it here. Keep the id columns so workouts already on the phone update instead of being copied again. The first column and the blank rows are only signposts — a client, a date, an exercise. Import skips them, so type edits in the other columns. The workout backup is the journal. Attached documents travel only in the full backup.';
 
   @override
   String get sheetExportShare => 'Share spreadsheet';
@@ -1641,7 +1665,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'Statistics can share a spreadsheet for Google Sheets or Excel. Edit the sets at home, download CSV, and import it back. Keep the id columns, and keep each exercise\'s rows together in order. A workout in the file replaces its sets. Workouts missing from the file stay. A client\'s name, goal, and notes come from the first filled row. The exercise note and the session note come back with the file. A file without those columns does not erase notes already on the phone. JSON is still the full backup.';
+      'Statistics can share a spreadsheet for Google Sheets or Excel. Edit the sets at home, download CSV, and import it back. Keep the id columns, and keep each exercise\'s rows together in order. The first column and the blank rows are signposts; import skips them. A workout in the file replaces its sets. Workouts missing from the file stay. A client\'s name, goal, and notes come from the first filled row. The exercise note and the session note come back with the file. A file without those columns does not erase notes already on the phone. The workout backup is the journal. Attached documents travel only in the full backup.';
 
   @override
   String get remindBeforePrefix => 'Add a notification';
@@ -1704,4 +1728,74 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'The evening before a day with workouts, at 21:00, the app says how many sessions are tomorrow and when the first one starts. Your own future workouts and client sessions both count. A separate alarm stays off until you turn it on while choosing the time — from 10 minutes to 2 hours before. If notifications are off, the app offers to open the phone settings. Both reminders stay on the phone and are not sent anywhere.';
+
+  @override
+  String get exportFull => 'FULL BACKUP';
+
+  @override
+  String get exportFullTitle => 'Full backup';
+
+  @override
+  String exportFullBody(String size) {
+    return 'This archive is the workout journal plus attached documents ($size). Share it to keep a copy off this phone. The reminder every four weeks still sends the smaller workout backup.';
+  }
+
+  @override
+  String get exportFullShareText => 'IronVibe full backup';
+
+  @override
+  String get backupPairHint =>
+      'Workout backup is the journal. Full backup adds attached documents.';
+
+  @override
+  String get clientDocumentsTitle => 'DOCUMENTS';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'No files yet. Attach a PDF or a photo — a body scan, labs, or anything else for this client.';
+
+  @override
+  String get clientDocumentsAttach => 'ATTACH FILE';
+
+  @override
+  String get clientDocumentsMissingTitle => 'File is not on this phone';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'The name stays in the workout backup. The document itself is only in a full backup.';
+
+  @override
+  String get clientDocumentsTooLarge => 'This file is over 32 MB.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Attach a PDF or an image.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Nothing on this phone can open this file.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'Remove this file?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'It will be deleted from this phone.';
+
+  @override
+  String get clientAvatarAdd => 'Add photo';
+
+  @override
+  String get clientAvatarReplace => 'Replace photo';
+
+  @override
+  String get clientAvatarRemove => 'Remove photo';
+
+  @override
+  String get clientAvatarCrop => 'Move and scale';
+
+  @override
+  String get clientAvatarRemoveTitle => 'Remove photo?';
+
+  @override
+  String get clientAvatarRemoveBody =>
+      'The placeholder figure will show again.';
 }

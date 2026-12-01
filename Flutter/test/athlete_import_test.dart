@@ -140,6 +140,16 @@ void main() {
     },
   );
 
+  test('import stores a capitalized client name', () {
+    final outcome = ironVibeImportAthleteHistory(
+      workouts: [_athleteDay(DateTime(2026, 3, 1), id: 'w-cap')],
+      clientName: 'мария',
+    );
+    expect(outcome.status, IronVibeAthleteImportStatus.success);
+    expect(clients.single.name, 'Мария');
+    expect(trainerSchedule.single.clientName, 'Мария');
+  });
+
   test('import refuses a taken name and does not write sessions', () {
     clients.add(Client('Ivan', ''));
     final outcome = ironVibeImportAthleteHistory(

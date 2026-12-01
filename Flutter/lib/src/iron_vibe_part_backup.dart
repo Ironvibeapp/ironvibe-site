@@ -74,7 +74,9 @@ bool ironVibeBackupLooksLikeAthleteOnly(Map<String, dynamic> data) {
   return !hasClients && !hasSchedule;
 }
 
-List<WorkoutLog> ironVibeAthleteWorkoutsFromBackupMap(Map<String, dynamic> data) {
+List<WorkoutLog> ironVibeAthleteWorkoutsFromBackupMap(
+  Map<String, dynamic> data,
+) {
   final list = data['workoutHistory'];
   if (list is! List) return const [];
   final out = <WorkoutLog>[];
@@ -119,7 +121,7 @@ IronVibeAthleteImportOutcome ironVibeImportAthleteHistory({
   String height = '',
   List<String> favoriteExercises = const [],
 }) {
-  final name = clientName.trim();
+  final name = ironVibeCapitalizePersonName(clientName.trim());
   if (name.isEmpty) {
     return const IronVibeAthleteImportOutcome(
       status: IronVibeAthleteImportStatus.nameEmpty,
@@ -131,7 +133,10 @@ IronVibeAthleteImportOutcome ironVibeImportAthleteHistory({
     );
   }
 
-  final existingIds = trainerSchedule.map((s) => s.id).whereType<String>().toSet();
+  final existingIds = trainerSchedule
+      .map((s) => s.id)
+      .whereType<String>()
+      .toSet();
   final sessions = <TrainerSession>[];
   var skipped = 0;
   for (final w in workouts) {
@@ -258,6 +263,18 @@ Future<void> ironVibeMaybeShowBackupNudge(BuildContext context) async {
   );
 }
 
+Map<String, dynamic> ironVibeJournalBackupPayload() {
+  return {
+    'version': _kExportDataVersion,
+    'exerciseBank': exerciseBank,
+    'workoutHistory': workoutHistory.map((e) => e.toJson()).toList(),
+    'favoriteExercises': ironVibeAthleteFavoriteExercises,
+    'exerciseMuscleGroups': ironVibeExerciseMuscleGroupsToJsonMap(),
+    'clients': clients.map((e) => e.toJson()).toList(),
+    'trainerSchedule': trainerSchedule.map((e) => e.toJson()).toList(),
+  };
+}
+
 Future<void> _exportToJson(
   BuildContext context,
   bool isTrainer, {
@@ -278,15 +295,7 @@ Future<void> _exportToJson(
     }
     await DataService.saveData();
 
-    final Map<String, dynamic> payload = {
-      'version': _kExportDataVersion,
-      'exerciseBank': exerciseBank,
-      'workoutHistory': workoutHistory.map((e) => e.toJson()).toList(),
-      'favoriteExercises': ironVibeAthleteFavoriteExercises,
-      'exerciseMuscleGroups': ironVibeExerciseMuscleGroupsToJsonMap(),
-      'clients': clients.map((e) => e.toJson()).toList(),
-      'trainerSchedule': trainerSchedule.map((e) => e.toJson()).toList(),
-    };
+    final Map<String, dynamic> payload = ironVibeJournalBackupPayload();
 
     if (!context.mounted) return;
     showDialog<void>(
@@ -367,6 +376,158 @@ Future<void> _exportToJson(
   }
 }
 
+Future<void> _exportFullBackup(BuildContext context, bool isTrainer) async {
+  final locale = AppLocalizations.of(context)!;
+  final storedBytes = await ironVibeStoredClientAttachmentBytes();
+  if (!context.mounted) return;
+  final share = await showDialog<bool>(
+    context: context,
+    builder: (ctx) {
+      final pal = IronVibePalette.of(ctx);
+      final l = AppLocalizations.of(ctx)!;
+      return AlertDialog(
+        backgroundColor: pal.dialog,
+        shape: ironVibeDialogShape(pal),
+        title: Text(
+          l.exportFullTitle,
+          style: TextStyle(
+            color: pal.textPrimary,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          l.exportFullBody(ironVibeFormatByteSize(storedBytes)),
+          style: TextStyle(color: pal.textSecondary, height: 1.35),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel, style: TextStyle(color: pal.textMuted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              l.backupNudgeShare,
+              style: TextStyle(
+                color: pal.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      );
+    },
+  );
+  if (share != true || !context.mounted) return;
+
+  var loadingOpen = false;
+  try {
+    const uuid = Uuid();
+    for (final w in workoutHistory) {
+      w.id ??= uuid.v4();
+    }
+    for (final s in trainerSchedule) {
+      s.id ??= uuid.v4();
+    }
+    for (final c in clients) {
+      c.id ??= uuid.v4();
+    }
+    await DataService.saveData();
+    if (!context.mounted) return;
+
+    final names = <String>[];
+    final paths = <String>[];
+    for (final client in clients) {
+      final id = client.id?.trim();
+      if (id == null || !ironVibeStorageIdOk(id)) continue;
+      for (final attachment in client.attachments) {
+        if (!ironVibeStorageIdOk(attachment.id)) continue;
+        final file = await ironVibeClientAttachmentFile(id, attachment);
+        if (!await file.exists()) continue;
+        final entry = ironVibeAttachmentZipName(id, attachment);
+        if (!ironVibeZipEntryNameOk(entry)) continue;
+        names.add(entry);
+        paths.add(file.path);
+      }
+      final avatar = await ironVibeClientAvatarFile(id);
+      if (await avatar.exists()) {
+        final entry = ironVibeAvatarZipName(id);
+        if (ironVibeZipEntryNameOk(entry)) {
+          names.add(entry);
+          paths.add(avatar.path);
+        }
+      }
+    }
+
+    if (!context.mounted) return;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) {
+        final pal = IronVibePalette.of(ctx);
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: CircularProgressIndicator(color: pal.iconPrimary),
+          ),
+        );
+      },
+    );
+    loadingOpen = true;
+
+    final jsonString = await compute(
+      _encodeJsonPayload,
+      ironVibeJournalBackupPayload(),
+    );
+    final jsonBytes = Uint8List.fromList(utf8.encode(jsonString));
+    final directory = await getTemporaryDirectory();
+    final now = DateTime.now();
+    final datePart =
+        '${now.year}_${now.month.toString().padLeft(2, '0')}_${now.day.toString().padLeft(2, '0')}';
+    final baseName = isTrainer ? 'IronVibe_Full_Coach' : 'IronVibe_Full';
+    await _cleanOldExportFiles(directory, 'IronVibe_Full*.zip');
+    final safeFileName = '${baseName}_$datePart.zip';
+    final path = '${directory.path}/$safeFileName';
+    await Isolate.run(
+      () => ironVibeWriteStoredZip(
+        destPath: path,
+        journalJson: jsonBytes,
+        entryNames: names,
+        filePaths: paths,
+      ),
+    );
+
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+    loadingOpen = false;
+    if (!context.mounted) return;
+    Navigator.of(context).pop();
+
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(path, mimeType: 'application/zip', name: safeFileName)],
+        text: locale.exportFullShareText,
+      ),
+    );
+    await ironVibeMarkBackupNudgeAcknowledged();
+  } catch (e) {
+    debugPrint('Export full backup error: $e');
+    if (loadingOpen && context.mounted) {
+      Navigator.of(context).pop();
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${locale.exportError} $e'),
+          backgroundColor: Colors.redAccent,
+          duration: const Duration(seconds: 3),
+        ),
+      );
+    }
+  }
+}
+
 void _showImportSnackBar(
   BuildContext context,
   String message, {
@@ -382,14 +543,52 @@ void _showImportSnackBar(
   );
 }
 
+Future<List<int>?> _limitedBackupBytes(PlatformFile file) async {
+  final path = file.path;
+  if (path != null && path.isNotEmpty) {
+    final source = File(path);
+    final length = await source.length();
+    if (length <= 0 || length > kIronVibeJournalJsonMaxBytes) return null;
+    return source.readAsBytes();
+  }
+  final bytes = file.bytes;
+  if (bytes == null ||
+      bytes.isEmpty ||
+      bytes.length > kIronVibeJournalJsonMaxBytes) {
+    return null;
+  }
+  return bytes;
+}
+
+Map<String, dynamic>? _decodeBackupJsonMap(List<int> bytes) {
+  final String content;
+  try {
+    content = utf8.decode(bytes);
+  } catch (_) {
+    return null;
+  }
+  try {
+    final decoded = jsonDecode(content);
+    if (decoded is! Map<String, dynamic>) return null;
+    return decoded;
+  } on FormatException {
+    return null;
+  }
+}
+
+bool _backupVersionIsReadable(Map<String, dynamic> data) {
+  final version = _jsonOptionalInt(data['version']) ?? 1;
+  return version <= _kExportDataVersion;
+}
+
 Future<Map<String, dynamic>?> _pickBackupJsonMap(BuildContext context) async {
   final locale = AppLocalizations.of(context)!;
   try {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.any,
-      withData: true,
+      withData: false,
     );
-    if (result == null || result.files.isEmpty) return null;
+    if (result == null || result.files.isEmpty || !context.mounted) return null;
 
     final file = result.files.single;
     final name = file.name.toLowerCase();
@@ -397,35 +596,18 @@ Future<Map<String, dynamic>?> _pickBackupJsonMap(BuildContext context) async {
       _showImportSnackBar(context, locale.importInvalidBackupFile);
       return null;
     }
-    final bytes = file.bytes;
-    if (bytes == null || bytes.isEmpty) {
+    final bytes = await _limitedBackupBytes(file);
+    if (!context.mounted) return null;
+    if (bytes == null) {
       _showImportSnackBar(context, locale.importInvalidBackupFile);
       return null;
     }
-
-    String content;
-    try {
-      content = utf8.decode(bytes);
-    } catch (_) {
+    final data = _decodeBackupJsonMap(bytes);
+    if (data == null) {
       _showImportSnackBar(context, locale.importInvalidBackupFile);
       return null;
     }
-
-    Map<String, dynamic> data;
-    try {
-      final decoded = jsonDecode(content);
-      if (decoded is! Map<String, dynamic>) {
-        _showImportSnackBar(context, locale.importInvalidBackupFile);
-        return null;
-      }
-      data = decoded;
-    } on FormatException {
-      _showImportSnackBar(context, locale.importInvalidBackupFile);
-      return null;
-    }
-
-    final version = _jsonOptionalInt(data['version']) ?? 1;
-    if (version > _kExportDataVersion) {
+    if (!_backupVersionIsReadable(data)) {
       _showImportSnackBar(
         context,
         locale.importNewerVersion,
@@ -436,6 +618,7 @@ Future<Map<String, dynamic>?> _pickBackupJsonMap(BuildContext context) async {
     return data;
   } catch (e, stack) {
     debugPrint('Import pick error: $e\n$stack');
+    if (!context.mounted) return null;
     _showImportSnackBar(context, locale.importInvalidBackupFile);
     return null;
   }
@@ -448,8 +631,54 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
   }
 
   try {
-    final data = await _pickBackupJsonMap(context);
-    if (data == null) return;
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.any,
+      withData: false,
+    );
+    if (result == null || result.files.isEmpty || !context.mounted) return;
+    final picked = result.files.single;
+    final pickedName = picked.name.toLowerCase();
+    Map<String, dynamic>? data;
+    File? zipFile;
+    if (pickedName.endsWith('.zip')) {
+      final path = picked.path;
+      if (path == null || path.isEmpty) {
+        _showImportSnackBar(context, locale.importInvalidBackupFile);
+        return;
+      }
+      zipFile = File(path);
+      try {
+        data = await ironVibeReadZipJournal(zipFile);
+      } catch (e, stack) {
+        debugPrint('Full backup read error: $e\n$stack');
+        if (context.mounted) {
+          _showImportSnackBar(context, locale.importInvalidBackupFile);
+        }
+        return;
+      }
+    } else if (pickedName.endsWith('.json')) {
+      final bytes = await _limitedBackupBytes(picked);
+      data = bytes == null ? null : _decodeBackupJsonMap(bytes);
+      if (data == null) {
+        if (context.mounted) {
+          _showImportSnackBar(context, locale.importInvalidBackupFile);
+        }
+        return;
+      }
+    } else {
+      if (!context.mounted) return;
+      _showImportSnackBar(context, locale.importInvalidBackupFile);
+      return;
+    }
+    if (!context.mounted) return;
+    if (!_backupVersionIsReadable(data)) {
+      _showImportSnackBar(
+        context,
+        locale.importNewerVersion,
+        backgroundColor: Colors.orange,
+      );
+      return;
+    }
 
     if (isTrainer && ironVibeBackupLooksLikeAthleteOnly(data)) {
       _showImportSnackBar(
@@ -461,19 +690,7 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
     }
 
     final savedHistory = List<WorkoutLog>.from(workoutHistory);
-    final savedClients = [
-      for (final c in clients)
-        Client(
-          c.name,
-          c.goal,
-          id: c.id,
-          lastName: c.lastName,
-          weight: c.weight,
-          height: c.height,
-          notes: c.notes,
-          favoriteExercises: List<String>.from(c.favoriteExercises),
-        ),
-    ];
+    final savedClients = [for (final c in clients) c.copy()];
     final savedSchedule = [
       for (final s in trainerSchedule)
         TrainerSession(
@@ -516,6 +733,7 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
         ..addAll(savedMuscles);
     }
 
+    final copiedFiles = <File>[];
     try {
       List<dynamic> asList(dynamic raw) {
         if (raw == null) return const [];
@@ -558,8 +776,11 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
         final map = _jsonMap(item);
         if (map == null) continue;
         final c = Client.fromJson(map);
-        if (c.id != null && clients.any((x) => x.id == c.id)) continue;
-        if (ironVibeClientNameTaken(c.name, lastName: c.lastName)) continue;
+        final existing = ironVibeFindClientForBackupMerge(c);
+        if (existing != null) {
+          ironVibeMergeClientAttachments(existing, c.attachments);
+          continue;
+        }
         c.id ??= ironVibeNewEntityId();
         clients.add(c);
       }
@@ -593,11 +814,13 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
       ironVibeMergeAthleteBackupCatalog(data);
 
       exerciseBank = _dedupeNormalizedExerciseBank(exerciseBank);
-      ironVibeAthleteFavoriteExercises =
-          _dedupeNormalizedExerciseBank(ironVibeAthleteFavoriteExercises);
+      ironVibeAthleteFavoriteExercises = _dedupeNormalizedExerciseBank(
+        ironVibeAthleteFavoriteExercises,
+      );
       for (final client in clients) {
-        client.favoriteExercises =
-            _dedupeNormalizedExerciseBank(client.favoriteExercises);
+        client.favoriteExercises = _dedupeNormalizedExerciseBank(
+          client.favoriteExercises,
+        );
       }
       workoutHistory = workoutHistory
           .map(_normalizeWorkoutLogExerciseNames)
@@ -610,6 +833,12 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
 
       workoutHistory.sort((a, b) => a.date.compareTo(b.date));
       trainerSchedule.sort((a, b) => a.dateTime.compareTo(b.dateTime));
+      if (zipFile != null) {
+        copiedFiles.addAll(
+          await ironVibeImportAttachmentFilesFromZip(zipFile, data),
+        );
+        copiedFiles.addAll(await ironVibeImportAvatarsFromZip(zipFile, data));
+      }
       await DataService.saveData();
 
       if (context.mounted) {
@@ -624,11 +853,17 @@ Future<void> _importFromJson(BuildContext context, bool isTrainer) async {
       }
     } catch (e, stack) {
       restoreSnapshot();
+      for (final file in copiedFiles) {
+        try {
+          if (await file.exists()) await file.delete();
+        } catch (_) {}
+      }
       debugPrint('Import parse error: $e\n$stack');
       showError(locale.importInvalidBackupFile);
     }
   } catch (e, stack) {
     debugPrint('Import error: $e\n$stack');
+    if (!context.mounted) return;
     _showImportSnackBar(context, locale.importInvalidBackupFile);
   }
 }
@@ -689,25 +924,21 @@ Future<void> _importAthleteHistoryFromJson(BuildContext context) async {
                   children: [
                     Text(
                       l.importAthleteFound(workouts.length),
-                      style: TextStyle(
-                        color: pal.textSecondary,
-                        height: 1.35,
-                      ),
+                      style: TextStyle(color: pal.textSecondary, height: 1.35),
                     ),
                     const SizedBox(height: 16),
                     SteelButton(
                       text: l.importAthleteBackupOwn,
                       icon: Icons.ios_share_rounded,
-                      onPressed: () => _exportToJson(
-                        ctx,
-                        true,
-                        popHostDialog: false,
-                      ),
+                      onPressed: () =>
+                          _exportToJson(ctx, true, popHostDialog: false),
                       width: double.infinity,
                     ),
                     const SizedBox(height: 16),
                     TextField(
                       controller: nameController,
+                      textCapitalization: TextCapitalization.words,
+                      inputFormatters: [_PersonNameInputFormatter()],
                       style: TextStyle(color: pal.textPrimary),
                       decoration: fieldDecoration(l.clientName),
                       onChanged: (_) {
@@ -927,6 +1158,23 @@ void _showStatistics(BuildContext context, bool isTrainer) {
               ),
               const SizedBox(height: 10),
               SteelButton(
+                text: l.exportFull,
+                icon: Icons.archive_outlined,
+                onPressed: () => _exportFullBackup(ctx, isTrainer),
+                width: double.infinity,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l.backupPairHint,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: pal.textMuted,
+                  fontSize: 12,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 10),
+              SteelButton(
                 text: l.importData,
                 icon: Icons.download_rounded,
                 onPressed: () => _importFromJson(ctx, isTrainer),
@@ -962,10 +1210,7 @@ void _showStatistics(BuildContext context, bool isTrainer) {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              l.close,
-              style: TextStyle(color: pal.textPrimary),
-            ),
+            child: Text(l.close, style: TextStyle(color: pal.textPrimary)),
           ),
         ],
       );

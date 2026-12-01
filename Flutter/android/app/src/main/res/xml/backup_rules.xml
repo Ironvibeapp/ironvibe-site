@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Client documents can be hundreds of megabytes. Android cloud backup
+     stops entirely once an app passes about 25 MB, which would also drop
+     the workout journal. Keep documents out of that snapshot. -->
+<full-backup-content>
+    <exclude domain="file" path="client_files" />
+</full-backup-content>

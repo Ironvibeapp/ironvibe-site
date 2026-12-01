@@ -278,6 +278,55 @@ class SetLog {
   }
 }
 
+class ClientAttachment {
+  final String id;
+  final String name;
+  final String ext;
+  final String mime;
+  final int size;
+  final DateTime addedAt;
+
+  const ClientAttachment({
+    required this.id,
+    required this.name,
+    required this.ext,
+    required this.mime,
+    required this.size,
+    required this.addedAt,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'ext': ext,
+    'mime': mime,
+    'size': size,
+    'addedAt': addedAt.toIso8601String(),
+  };
+
+  static ClientAttachment? fromJson(Map<String, dynamic> json) {
+    final id = _jsonOptionalId(json['id']);
+    final ext = _jsonString(json['ext']).toLowerCase();
+    final name = ironVibeSanitizeAttachmentName(_jsonString(json['name']));
+    final size = _jsonOptionalInt(json['size']);
+    final added = DateTime.tryParse(_jsonString(json['addedAt']));
+    if (id == null || !ironVibeStorageIdOk(id)) return null;
+    if (!ironVibeClientAttachmentExtensions.contains(ext)) return null;
+    if (name.isEmpty || added == null || size == null) return null;
+    if (size <= 0 || size > kIronVibeClientFileMaxBytes) return null;
+    var mime = _jsonString(json['mime']).trim();
+    if (mime.isEmpty) mime = ironVibeMimeForAttachmentExt(ext);
+    return ClientAttachment(
+      id: id,
+      name: name,
+      ext: ext,
+      mime: mime,
+      size: size,
+      addedAt: added,
+    );
+  }
+}
+
 class Client {
   String? id;
   String name;
@@ -287,6 +336,7 @@ class Client {
   String height;
   String notes;
   List<String> favoriteExercises;
+  List<ClientAttachment> attachments;
   Client(
     this.name,
     this.goal, {
@@ -296,7 +346,21 @@ class Client {
     this.height = '',
     this.notes = '',
     List<String>? favoriteExercises,
-  }) : favoriteExercises = favoriteExercises ?? [];
+    List<ClientAttachment>? attachments,
+  }) : favoriteExercises = favoriteExercises ?? [],
+       attachments = attachments ?? [];
+
+  Client copy() => Client(
+    name,
+    goal,
+    id: id,
+    lastName: lastName,
+    weight: weight,
+    height: height,
+    notes: notes,
+    favoriteExercises: List<String>.from(favoriteExercises),
+    attachments: List<ClientAttachment>.from(attachments),
+  );
 
   Map<String, dynamic> toJson() => {
     if (id != null) 'id': id,
@@ -307,6 +371,8 @@ class Client {
     'height': height,
     'notes': notes,
     'favoriteExercises': favoriteExercises,
+    if (attachments.isNotEmpty)
+      'attachments': attachments.map((item) => item.toJson()).toList(),
   };
 
   factory Client.fromJson(Map<String, dynamic> json) {
@@ -319,6 +385,18 @@ class Client {
         }
       }
     }
+    final attachments = <ClientAttachment>[];
+    final seen = <String>{};
+    final rawAttachments = json['attachments'];
+    if (rawAttachments is List) {
+      for (final item in rawAttachments) {
+        final map = _jsonMap(item);
+        if (map == null) continue;
+        final attachment = ClientAttachment.fromJson(map);
+        if (attachment == null || !seen.add(attachment.id)) continue;
+        attachments.add(attachment);
+      }
+    }
     return Client(
       _jsonString(json['name']),
       _jsonString(json['goal']),
@@ -328,6 +406,7 @@ class Client {
       height: _jsonString(json['height']),
       notes: _jsonString(json['notes']),
       favoriteExercises: favorites,
+      attachments: attachments,
     );
   }
 }

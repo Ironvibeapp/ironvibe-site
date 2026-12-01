@@ -258,6 +258,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loadInsightTitle => 'الحمل';
 
   @override
+  String get rhythmCardLabel => 'الإيقاع';
+
+  @override
+  String get loadCardLabel => 'الحمل';
+
+  @override
   String get loadSetsShort => 'مجموعات';
 
   @override
@@ -335,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'هل تريد حذف هذا العميل؟ ستُزال كل تدريباته القادمة.';
+      'هل تريد حذف هذا العميل؟ ستُزال كل تدريباته القادمة. وتُحذف أيضًا المستندات المرفقة على هذا الهاتف.';
 
   @override
   String get noClientsTitle => 'لا عملاء';
@@ -978,7 +984,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'وزن المرة السابقة وتكراراتها تظهر بالرمادي — هدف تتجاوزه، لا مجموعة مسجّلة. لا يدخل السجل إلا الأرقام التي تكتبها بنفسك.';
+      'وزن المرة السابقة وتكراراتها وRIR تظهر بالرمادي — هدف تتجاوزه، لا مجموعة مسجّلة. لا يدخل السجل إلا الأرقام التي تكتبها بنفسك.';
 
   @override
   String get instructionExerciseNoteTitle => 'ملاحظة التمرين';
@@ -1319,7 +1325,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionMuscleLoadTrendDesc =>
-      'المس تعليقًا لفتح مخطط تلك المجموعة. كل علامة أسبوع تقويمي، بما فيها الأسابيع الفارغة، فيبقى الهبوط ظاهرًا. الشهر والسنة وكل الوقت تبدّل النافذة. الرقم على التعليق متوسط 28 يومًا، والعلامة مجموع ذلك الأسبوع الفعلي.';
+      'المس تعليقًا لفتح مخطط تلك المجموعة. كل علامة أسبوع تقويمي فيه مجموعة واحدة على الأقل بـ RIR. الأسابيع بلا هذه المجموعات لا تظهر. الشهر والسنة وكل الوقت تبدّل النافذة. الرقم على التعليق متوسط 28 يومًا، والعلامة مجموع ذلك الأسبوع الفعلي.';
 
   @override
   String get instructionMuscleLoadLineSetsDesc =>
@@ -1378,7 +1384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'التصدير يجمع السجل وقائمة التمارين والمفضلة ووسوم المجموعات والعملاء والجدول في ملف JSON واحد. الاستيراد يدمج الملف في البيانات الحالية ويتخطى المكررات — لا شيء يُمسح. نسخة المدرب منفصلة عن النسخة الشخصية.';
+      'التصدير يجمع السجل وقائمة التمارين والمفضلة ووسوم المجموعات والعملاء والجدول في ملف JSON واحد. الاستيراد يدمج الملف في البيانات الحالية ويتخطى المكررات — لا شيء يُمسح. نسخة المدرب منفصلة عن النسخة الشخصية. المستندات المرفقة تكون فقط في النسخة الكاملة.';
 
   @override
   String get instructionBackupNudgeTitle => 'تذكير بالنسخة';
@@ -1403,7 +1409,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionClientProfileDesc =>
-      'حصة اليوم تبدأ من هنا، ومعها التقدم والمفضلة والسجل حسب الشهر. شكل الحمل موجود دائمًا، وينضم إليه مؤشر الإيقاع عندما تكفي أيام القوة. كلاهما يقرأ حصص هذا العميل المكتملة. حذف العميل يزيل الحصص القادمة؛ التدريبات الماضية تبقى للتقارير.';
+      'حصة اليوم تبدأ من هنا، ومعها التقدم والمفضلة والسجل حسب الشهر. شكل الحمل موجود دائمًا، وينضم إليه مؤشر الإيقاع عندما تكفي أيام القوة. كلاهما يقرأ حصص هذا العميل المكتملة. أيقونة الطباعة في الزاوية العلوية تجمع كل الحصص المكتملة على أقل عدد من الأوراق: التاريخ والوقت والملاحظة إن وُجدت تفصل بينها. حذف العميل يزيل الحصص القادمة؛ التدريبات الماضية تبقى للتقارير.';
 
   @override
   String get instructionTrainerScheduleTitle => 'الجدول';
@@ -1424,21 +1430,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'لتاريخ قادم يمكنك ترتيب التمارين وملاحظة مسبقًا والحفظ دون إنهاء التدريب. آخر الأوزان والتكرارات تصل تلميحات رمادية. الحصص المنتهية فقط تدخل السجل.';
+      'لتاريخ قادم يمكنك ترتيب التمارين وملاحظة مسبقًا والحفظ دون إنهاء التدريب. آخر الأوزان والتكرارات وRIR تصل تلميحات رمادية. الحصص المنتهية فقط تدخل السجل.';
 
   @override
   String get instructionTrainerRepeatTitle => 'تكرار الأخير';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'من ملف العميل، أو كمفتاح عند إضافة حصة في التقويم. إن كان هناك تدريب سابق واحد يُكرَّر هو. وإن كان أكثر، تختار من آخر خمسة: مرتبة حسب الملاحظة، ويمكن البحث بها. تُنسخ قائمة التمارين؛ الأوزان والتكرارات تأتي تلميحات رمادية لا مجموعات منتهية.';
+      'من ملف العميل، أو كمفتاح عند إضافة حصة في التقويم. إن كان هناك تدريب سابق واحد يُكرَّر هو. وإن كان أكثر، تختار من آخر خمسة: مرتبة حسب الملاحظة، ويمكن البحث بها. تُنسخ قائمة التمارين؛ الأوزان والتكرارات وRIR تأتي تلميحات رمادية لا مجموعات منتهية.';
 
   @override
   String get instructionPrintSessionTitle => 'طباعة حصة';
 
   @override
   String get instructionPrintSessionDesc =>
-      'في تدريب منتهٍ، أيقونة الطباعة في الرأس تبني ورقة A4 بتشكيلة ذلك اليوم والأرقام. ثم ورقة النظام: طابعة أو PDF أو إرسال إلى العميل.';
+      'في تدريب منتهٍ، أيقونة الطباعة في الرأس تبني ورقة A4 بتشكيلة ذلك اليوم والأرقام. في بطاقة العميل تطبع الأيقونة نفسها كل الحصص المكتملة متتالية، وتملأ الورقة قبل التالية، وتفصلها بالتاريخ والوقت والملاحظة. ثم ورقة النظام: طابعة أو PDF أو إرسال إلى العميل.';
 
   @override
   String get instructionImportAthleteTitle => 'استيراد سجل رياضي';
@@ -1456,6 +1462,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get printSessionShareText => 'حصة IronVibe';
+
+  @override
+  String get printClientHistory => 'طباعة كل الحصص';
+
+  @override
+  String get printClientHistoryEmpty =>
+      'لا شيء للطباعة بعد. أكمل حصة واحدة على الأقل.';
+
+  @override
+  String get printClientHistoryShareText => 'حصص IronVibe';
+
+  @override
+  String get printClientHistoryHeading => 'كل الحصص';
+
+  @override
+  String printClientHistorySpan(int count, String range) {
+    return '$count · $range';
+  }
 
   @override
   String get rhythmPerWeek => 'في الأسبوع';
@@ -1479,7 +1503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'بياناتك تعيش على هذا الجهاز فقط. إذا ضاع أو تعطل التخزين يختفي السجل. شارك نسخة الآن، أو أجّل 28 يومًا.';
+      'بياناتك تعيش على هذا الجهاز فقط. إذا ضاع أو تعطل التخزين يختفي السجل. شارك نسخة التمارين الآن، أو أجّل 28 يومًا. المستندات المرفقة ليست في هذا الملف.';
 
   @override
   String get backupNudgeShare => 'مشاركة';
@@ -1590,7 +1614,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'تفتح قائمة المشاركة جدولاً. افتحه في Google Sheets أو Excel، وعدّله في البيت، ثم نزّل CSV واستورده هنا. أبقِ أعمدة id حتى تتحدّث التمارين الموجودة على الهاتف بدل أن تُنسخ من جديد. تبقى نسخة JSON النسخة الكاملة.';
+      'تفتح قائمة المشاركة جدولاً. افتحه في Google Sheets أو Excel، وعدّله في البيت، ثم نزّل CSV واستورده هنا. أبقِ أعمدة id حتى تتحدّث التمارين الموجودة على الهاتف بدل أن تُنسخ من جديد. العمود الأول والصفوف الفارغة مجرد علامات، والاستيراد يتخطاها. نسخة التمارين هي السجل. المستندات المرفقة تخرج فقط مع النسخة الكاملة.';
 
   @override
   String get sheetExportShare => 'مشاركة الجدول';
@@ -1638,7 +1662,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'من الإحصاءات يمكن مشاركة جدول لفتحه في Google Sheets أو Excel. عدّل المجموعات في البيت، نزّل CSV، ثم استوردها. أبقِ أعمدة id واجعل صفوف كل تمرين معًا بالترتيب. التمرين الوارد في الملف يستبدل مجموعاته، والتمارين الغائبة عن الملف تبقى. اسم العميل وهدفه وملاحظاته تُؤخذ من أول صف ممتلئ. ملاحظة التمرين وملاحظة الحصة تعودان مع الملف. الملف الذي بلا هذه الأعمدة لا يمسح الملاحظات الموجودة على الهاتف. يبقى JSON النسخة الكاملة.';
+      'من الإحصاءات يمكن مشاركة جدول لفتحه في Google Sheets أو Excel. عدّل المجموعات في البيت، نزّل CSV، ثم استوردها. أبقِ أعمدة id واجعل صفوف كل تمرين معًا بالترتيب. التمرين الوارد في الملف يستبدل مجموعاته، والتمارين الغائبة عن الملف تبقى. اسم العميل وهدفه وملاحظاته تُؤخذ من أول صف ممتلئ. ملاحظة التمرين وملاحظة الحصة تعودان مع الملف. الملف الذي بلا هذه الأعمدة لا يمسح الملاحظات الموجودة على الهاتف. العمود الأول والصفوف الفارغة مجرد علامات، والاستيراد يتخطاها. نسخة التمارين هي السجل. المستندات المرفقة تخرج فقط مع النسخة الكاملة.';
 
   @override
   String get remindBeforePrefix => 'أضف تنبيهًا قبل';
@@ -1704,4 +1728,73 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'مساء اليوم السابق ليوم فيه تمارين، عند 21:00، يخبرك التطبيق كم تمرينًا غدًا ومتى يبدأ الأول. تُحتسب تمارينك القادمة وحصص العملاء معًا. منبّه منفصل يبقى مطفأً إلى أن تشغّله أنت عند اختيار الوقت — من 10 دقائق إلى ساعتين. إذا كانت الإشعارات مطفأة، يعرض التطبيق فتح إعدادات الهاتف. الاثنان يُجدولان على الهاتف ولا يُرسلان إلى أي مكان.';
+
+  @override
+  String get exportFull => 'نسخة كاملة';
+
+  @override
+  String get exportFullTitle => 'نسخة كاملة';
+
+  @override
+  String exportFullBody(String size) {
+    return 'هذا الأرشيف هو سجل التمارين مع المستندات المرفقة ($size). شاركه لتبقى نسخة خارج الهاتف. التذكير كل أربعة أسابيع ما زال يرسل النسخة الأصغر بدون المستندات.';
+  }
+
+  @override
+  String get exportFullShareText => 'نسخة IronVibe الكاملة';
+
+  @override
+  String get backupPairHint =>
+      'نسخة التمارين هي السجل. النسخة الكاملة تضيف المستندات المرفقة.';
+
+  @override
+  String get clientDocumentsTitle => 'مستندات';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'لا ملفات بعد. أرفق PDF أو صورة: تكوين الجسم أو تحاليل أو أي شيء آخر لهذا العميل.';
+
+  @override
+  String get clientDocumentsAttach => 'إرفاق ملف';
+
+  @override
+  String get clientDocumentsMissingTitle => 'الملف غير موجود على هذا الهاتف';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'الاسم يبقى في نسخة التمارين. المستند نفسه موجود فقط في النسخة الكاملة.';
+
+  @override
+  String get clientDocumentsTooLarge => 'هذا الملف أكبر من 32 ميغابايت.';
+
+  @override
+  String get clientDocumentsUnsupported => 'أرفق ملف PDF أو صورة.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'لا يوجد على هذا الهاتف تطبيق يفتح هذا الملف.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'إزالة هذا الملف؟';
+
+  @override
+  String get clientDocumentsDeleteBody => 'سيُحذف من هذا الهاتف.';
+
+  @override
+  String get clientAvatarAdd => 'إضافة صورة';
+
+  @override
+  String get clientAvatarReplace => 'تغيير الصورة';
+
+  @override
+  String get clientAvatarRemove => 'إزالة الصورة';
+
+  @override
+  String get clientAvatarCrop => 'قص';
+
+  @override
+  String get clientAvatarRemoveTitle => 'إزالة الصورة؟';
+
+  @override
+  String get clientAvatarRemoveBody => 'ستظهر الصورة الافتراضية من جديد.';
 }

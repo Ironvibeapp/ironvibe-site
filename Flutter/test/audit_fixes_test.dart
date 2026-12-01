@@ -1,6 +1,8 @@
+import 'package:fitness_app/l10n/app_localizations.dart';
+import 'package:fitness_app/main.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fitness_app/main.dart';
 
 void main() {
   late List<WorkoutLog> savedHistory;
@@ -163,7 +165,10 @@ void main() {
     );
     trainerSchedule.add(todayPlan);
     expect(
-      ironVibeTodaysIncompleteTrainerSessionForClient('Ivan', clientId: 'c1')?.id,
+      ironVibeTodaysIncompleteTrainerSessionForClient(
+        'Ivan',
+        clientId: 'c1',
+      )?.id,
       todayPlan.id,
     );
   });
@@ -328,5 +333,139 @@ void main() {
     );
     expect(upper.text, 'ЖИМ ');
     expect(upper.composing, const TextRange(start: 0, end: 4));
+  });
+
+  test('person names capitalize each part and keep the space', () {
+    expect(ironVibeCapitalizePersonName('иван'), 'Иван');
+    expect(ironVibeCapitalizePersonName('анна-мария'), 'Анна-Мария');
+    expect(ironVibeCapitalizePersonName('анна  мария'), 'Анна  Мария');
+    expect(ironVibeCapitalizePersonName("o'brien"), "O'Brien");
+    expect(ironVibeCapitalizePersonName('McDonald'), 'McDonald');
+    expect(ironVibeCapitalizePersonName('ІВАН'), 'ІВАН');
+    expect(ironVibeCapitalizePersonName('  петров'), '  Петров');
+
+    const typed = TextEditingValue(
+      text: 'анна ',
+      selection: TextSelection.collapsed(offset: 5),
+      composing: TextRange(start: 0, end: 5),
+    );
+    final kept = ironVibeFormatPersonNameEdit(
+      const TextEditingValue(
+        text: 'анна',
+        selection: TextSelection.collapsed(offset: 4),
+      ),
+      typed,
+    );
+    expect(kept.text, 'Анна ');
+    expect(kept.selection, const TextSelection.collapsed(offset: 5));
+    expect(kept.composing, const TextRange(start: 0, end: 5));
+  });
+
+  test('previous-set hints carry RIR without logging it', () {
+    final logged = ExerciseLog('ЖИМ', [
+      SetLog('80', '8', '2'),
+      SetLog('70', '10', ''),
+      SetLog('60', '12', '∞'),
+    ]);
+
+    final fresh = ironVibeExerciseDataFromPreviousAsHints(logged);
+    expect(fresh.sets[0].weight.text, isEmpty);
+    expect(fresh.sets[0].reps.text, isEmpty);
+    expect(fresh.sets[0].rir.text, isEmpty);
+    expect(fresh.sets[0].hintWeight, '80');
+    expect(fresh.sets[0].hintReps, '8');
+    expect(fresh.sets[0].hintRir, '2');
+    expect(fresh.sets[1].hintRir, isEmpty);
+    expect(fresh.sets[2].hintRir, '∞');
+
+    final roundTrip = ironVibeSetDataFromDraftJson(
+      ironVibeSetDataToDraftJson(fresh.sets[0]),
+    );
+    expect(roundTrip.rir.text, isEmpty);
+    expect(roundTrip.hintRir, '2');
+    expect(roundTrip.hintWeight, '80');
+
+    final planned = ironVibeExerciseDataPlannedWithHints(
+      planned: ExerciseLog('ЖИМ', [SetLog('', '', ''), SetLog('90', '5', '1')]),
+      lastLogged: logged,
+    );
+    expect(planned.sets[0].rir.text, isEmpty);
+    expect(planned.sets[0].hintRir, '2');
+    expect(planned.sets[1].weight.text, '90');
+    expect(planned.sets[1].rir.text, '1');
+    expect(planned.sets[1].hintRir, isEmpty);
+
+    trainerSchedule.add(
+      TrainerSession(
+        DateTime.now().subtract(const Duration(days: 2)),
+        'Маша',
+        '',
+        exercises: [logged],
+        id: 'past',
+        clientId: 'm1',
+        isCompleted: true,
+      ),
+    );
+    final current = ExerciseData(
+      name: 'ЖИМ',
+      sets: [SetData(), SetData(w: '85', r: '6', ri: '0')],
+    );
+    expect(
+      ironVibeApplyClientPreviousSetHints(data: current, clientName: 'Маша'),
+      isTrue,
+    );
+    expect(current.sets[0].hintWeight, '80');
+    expect(current.sets[0].hintReps, '8');
+    expect(current.sets[0].hintRir, '2');
+    expect(current.sets[0].rir.text, isEmpty);
+    expect(current.sets[1].weight.text, '85');
+    expect(current.sets[1].rir.text, '0');
+    expect(current.sets[1].hintRir, isEmpty);
+    expect(current.sets[1].hintWeight, isEmpty);
+
+    final added = ironVibeClientHintedSetAt(
+      exerciseName: 'ЖИМ',
+      clientName: 'Маша',
+      index: 2,
+    );
+    expect(added.hintWeight, '60');
+    expect(added.hintReps, '12');
+    expect(added.hintRir, '∞');
+    expect(added.rir.text, isEmpty);
+  });
+
+  testWidgets('unset RIR shows the previous value in grey', (tester) async {
+    final data = SetData(hintWeight: '80', hintReps: '8', hintRir: '2');
+    addTearDown(data.weight.dispose);
+    addTearDown(data.reps.dispose);
+    addTearDown(data.rir.dispose);
+    addTearDown(data.duration.dispose);
+    addTearDown(data.intensity.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: ironVibeBuildTheme(Brightness.dark),
+        home: Scaffold(body: SetRow(data: data)),
+      ),
+    );
+    await tester.pump();
+
+    const ghost = Color(0xFF5E6672);
+    expect(tester.widget<Text>(find.text('2')).style?.color, ghost);
+    expect(tester.widget<Text>(find.text('80')).style?.color, ghost);
+    expect(tester.widget<Text>(find.text('8')).style?.color, ghost);
+    expect(data.rir.text, isEmpty);
+
+    await tester.tap(find.text('2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1').last);
+    await tester.pumpAndSettle();
+
+    expect(data.rir.text, '1');
+    final chosen = tester.widget<Text>(find.text('1'));
+    expect(chosen.style?.color, isNot(ghost));
   });
 }

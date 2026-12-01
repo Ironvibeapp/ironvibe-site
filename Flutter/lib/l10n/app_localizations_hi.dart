@@ -261,6 +261,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loadInsightTitle => 'लोड';
 
   @override
+  String get rhythmCardLabel => 'रिदम';
+
+  @override
+  String get loadCardLabel => 'लोड';
+
+  @override
   String get loadSetsShort => 'सेट';
 
   @override
@@ -340,7 +346,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'क्या इस क्लाइंट को हटाना है? उसके आने वाले सभी वर्कआउट हट जाएँगे।';
+      'क्या इस क्लाइंट को हटाना है? उसके आने वाले सभी वर्कआउट हट जाएँगे। इस फ़ोन पर अटैच किए दस्तावेज़ भी मिट जाएँगे।';
 
   @override
   String get noClientsTitle => 'कोई क्लाइंट नहीं';
@@ -985,7 +991,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'पिछली बार का वज़न और रेप्स धूसर दिखते हैं — हराने का लक्ष्य, भरा सेट नहीं। इतिहास में सिर्फ़ वही अंक जाते हैं जो आप खुद लिखते हैं।';
+      'पिछली बार का वज़न, रेप्स और RIR धूसर दिखते हैं — हराने का लक्ष्य, भरा सेट नहीं। इतिहास में सिर्फ़ वही अंक जाते हैं जो आप खुद लिखते हैं।';
 
   @override
   String get instructionExerciseNoteTitle => 'एक्सरसाइज़ नोट';
@@ -1326,7 +1332,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionMuscleLoadTrendDesc =>
-      'किसी टिप्पणी पर टैप करने से उस ग्रुप का ग्राफ़ खुलता है। हर निशान एक कैलेंडर सप्ताह है, खाली सप्ताह भी, ताकि गिरावट दिखती रहे। महीना, साल और पूरा समय विंडो बदलते हैं। टिप्पणी की संख्या 28 दिनों का औसत है; निशान उस हफ़्ते का असल जोड़ है।';
+      'किसी टिप्पणी पर टैप करने से उस ग्रुप का ग्राफ़ खुलता है। हर निशान वह कैलेंडर सप्ताह है जिसमें कम से कम एक सेट RIR के साथ हो। ऐसे सेट के बिना हफ़्ते ग्राफ़ पर नहीं आते। महीना, साल और पूरा समय विंडो बदलते हैं। टिप्पणी की संख्या 28 दिनों का औसत है; निशान उस हफ़्ते का असल जोड़ है।';
 
   @override
   String get instructionMuscleLoadLineSetsDesc =>
@@ -1385,7 +1391,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'एक्सपोर्ट इतिहास, एक्सरसाइज़ सूची, पसंदीदा, ग्रुप टैग, क्लाइंट और शेड्यूल को एक JSON फ़ाइल में समेटता है। इंपोर्ट फ़ाइल को मौजूदा डेटा में मिलाता है और डुप्लिकेट छोड़ता है — कुछ मिटता नहीं। ट्रेनर बैकअप व्यक्तिगत से अलग है।';
+      'एक्सपोर्ट इतिहास, एक्सरसाइज़ सूची, पसंदीदा, ग्रुप टैग, क्लाइंट और शेड्यूल को एक JSON फ़ाइल में समेटता है। इंपोर्ट फ़ाइल को मौजूदा डेटा में मिलाता है और डुप्लिकेट छोड़ता है — कुछ मिटता नहीं। ट्रेनर बैकअप व्यक्तिगत से अलग है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में होते हैं।';
 
   @override
   String get instructionBackupNudgeTitle => 'बैकअप की याद';
@@ -1410,7 +1416,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionClientProfileDesc =>
-      'आज का सेशन यहीं से शुरू होता है, साथ में प्रगति, पसंदीदा और महीने के हिसाब से इतिहास। मसल-लोड आकृति हमेशा यहाँ है, और स्ट्रेंथ के दिन काफ़ी हों तो रिदम गेज उसके पास आ जाता है। दोनों इस क्लाइंट के पूरे हो चुके सेशन पढ़ते हैं। क्लाइंट हटाने से आने वाले सेशन मिटते हैं; पुराने वर्कआउट रिपोर्ट के लिए रहते हैं।';
+      'आज का सेशन यहीं से शुरू होता है, साथ में प्रगति, पसंदीदा और महीने के हिसाब से इतिहास। मसल-लोड आकृति हमेशा यहाँ है, और स्ट्रेंथ के दिन काफ़ी हों तो रिदम गेज उसके पास आ जाता है। दोनों इस क्लाइंट के पूरे हो चुके सेशन पढ़ते हैं। ऊपर दाएँ कोने का प्रिंट आइकन सभी पूरे सेशन को उतनी ही शीट पर रखता है जितनी भरें: तारीख, समय और नोट, अगर हो, उन्हें अलग करते हैं। क्लाइंट हटाने से आने वाले सेशन मिटते हैं; पुराने वर्कआउट रिपोर्ट के लिए रहते हैं।';
 
   @override
   String get instructionTrainerScheduleTitle => 'शेड्यूल';
@@ -1431,21 +1437,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'आने वाली तारीख के लिए एक्सरसाइज़ और नोट पहले से रख सकते हैं और वर्कआउट खत्म किए बिना सेव कर सकते हैं। पिछले वज़न और रेप धूसर संकेत बनकर आते हैं। इतिहास में सिर्फ़ पूरे सेशन जाते हैं।';
+      'आने वाली तारीख के लिए एक्सरसाइज़ और नोट पहले से रख सकते हैं और वर्कआउट खत्म किए बिना सेव कर सकते हैं। पिछले वज़न, रेप और RIR धूसर संकेत बनकर आते हैं। इतिहास में सिर्फ़ पूरे सेशन जाते हैं।';
 
   @override
   String get instructionTrainerRepeatTitle => 'पिछला दोहराएँ';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'क्लाइंट प्रोफ़ाइल से, या कैलेंडर पर सेशन जोड़ते समय स्विच के रूप में। पिछला वर्कआउट एक ही हो तो वही दोहराया जाता है। अधिक हों तो आखिरी पाँच में से चुनें: सूची नोट के अनुसार क्रम में है, और उसी नोट से खोजा जा सकता है। एक्सरसाइज़ सूची कॉपी होती है; वज़न और रेप धूसर संकेत बनते हैं, पूरे सेट नहीं।';
+      'क्लाइंट प्रोफ़ाइल से, या कैलेंडर पर सेशन जोड़ते समय स्विच के रूप में। पिछला वर्कआउट एक ही हो तो वही दोहराया जाता है। अधिक हों तो आखिरी पाँच में से चुनें: सूची नोट के अनुसार क्रम में है, और उसी नोट से खोजा जा सकता है। एक्सरसाइज़ सूची कॉपी होती है; वज़न, रेप और RIR धूसर संकेत बनते हैं, पूरे सेट नहीं।';
 
   @override
   String get instructionPrintSessionTitle => 'सेशन प्रिंट करें';
 
   @override
   String get instructionPrintSessionDesc =>
-      'पूरे वर्कआउट पर हेडर का प्रिंट आइकन उस दिन की लाइन और अंकों की A4 शीट बनाता है। फिर सिस्टम शीट: प्रिंटर, PDF, या क्लाइंट को भेजना।';
+      'पूरे वर्कआउट पर हेडर का प्रिंट आइकन उस दिन की लाइन और अंकों की A4 शीट बनाता है। क्लाइंट प्रोफ़ाइल पर वही आइकन सभी पूरे सेशन एक के बाद एक छापता है, शीट भरने के बाद ही अगली शुरू होती है, और तारीख, समय और नोट से उन्हें अलग करता है। फिर सिस्टम शीट: प्रिंटर, PDF, या क्लाइंट को भेजना।';
 
   @override
   String get instructionImportAthleteTitle => 'एथलीट का इतिहास इंपोर्ट करें';
@@ -1463,6 +1469,24 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get printSessionShareText => 'IronVibe सेशन';
+
+  @override
+  String get printClientHistory => 'सभी सेशन प्रिंट करें';
+
+  @override
+  String get printClientHistoryEmpty =>
+      'अभी प्रिंट करने को कुछ नहीं। कम से कम एक सेशन पूरा करें।';
+
+  @override
+  String get printClientHistoryShareText => 'IronVibe सेशन';
+
+  @override
+  String get printClientHistoryHeading => 'सभी सेशन';
+
+  @override
+  String printClientHistorySpan(int count, String range) {
+    return '$count · $range';
+  }
 
   @override
   String get rhythmPerWeek => 'प्रति हफ़्ता';
@@ -1486,7 +1510,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'आपका डेटा सिर्फ़ इस डिवाइस पर है। खो जाए या स्टोरेज फ़ेल हो, तो इतिहास चला जाता है। अभी कॉपी शेयर करें, या 28 दिन टालें।';
+      'आपका डेटा सिर्फ़ इस डिवाइस पर है। खो जाए या स्टोरेज फ़ेल हो, तो इतिहास चला जाता है। अभी वर्कआउट बैकअप शेयर करें, या 28 दिन टालें। अटैच किए दस्तावेज़ इस फ़ाइल में नहीं होते।';
 
   @override
   String get backupNudgeShare => 'शेयर';
@@ -1594,7 +1618,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'शेयर मेनू में एक शीट खुलेगी। इसे Google Sheets या Excel में खोलें, घर पर बदलें, CSV डाउनलोड करें और यहाँ आयात करें। id कॉलम रखें, ताकि फ़ोन पर मौजूद वर्कआउट दोबारा कॉपी न हों, बल्कि अपडेट हों। JSON बैकअप अब भी पूरी कॉपी है।';
+      'शेयर मेनू में एक शीट खुलेगी। इसे Google Sheets या Excel में खोलें, घर पर बदलें, CSV डाउनलोड करें और यहाँ आयात करें। id कॉलम रखें, ताकि फ़ोन पर मौजूद वर्कआउट दोबारा कॉपी न हों, बल्कि अपडेट हों। पहला कॉलम और खाली पंक्तियाँ सिर्फ़ निशान हैं। आयात उन्हें छोड़ देता है। वर्कआउट बैकअप जर्नल है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में जाते हैं।';
 
   @override
   String get sheetExportShare => 'शीट शेयर करें';
@@ -1643,7 +1667,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'आँकड़ों से एक शीट शेयर करके Google Sheets या Excel में खोली जा सकती है। सेट घर पर बदलें, CSV डाउनलोड करें और वापस आयात करें। id कॉलम रखें और हर एक्सरसाइज़ की पंक्तियाँ क्रम में साथ रखें। फ़ाइल का वर्कआउट अपने सेट बदल देता है। फ़ाइल में न होने वाले वर्कआउट रह जाते हैं। क्लाइंट का नाम, लक्ष्य और नोट उसकी पहली भरी पंक्ति से आते हैं। एक्सरसाइज़ नोट और सेशन नोट फ़ाइल के साथ वापस आते हैं। जिस फ़ाइल में ये कॉलम नहीं, वह फ़ोन पर मौजूद नोट नहीं मिटाती। JSON अब भी पूरा बैकअप है।';
+      'आँकड़ों से एक शीट शेयर करके Google Sheets या Excel में खोली जा सकती है। सेट घर पर बदलें, CSV डाउनलोड करें और वापस आयात करें। id कॉलम रखें और हर एक्सरसाइज़ की पंक्तियाँ क्रम में साथ रखें। फ़ाइल का वर्कआउट अपने सेट बदल देता है। फ़ाइल में न होने वाले वर्कआउट रह जाते हैं। क्लाइंट का नाम, लक्ष्य और नोट उसकी पहली भरी पंक्ति से आते हैं। एक्सरसाइज़ नोट और सेशन नोट फ़ाइल के साथ वापस आते हैं। जिस फ़ाइल में ये कॉलम नहीं, वह फ़ोन पर मौजूद नोट नहीं मिटाती। पहला कॉलम और खाली पंक्तियाँ सिर्फ़ निशान हैं। आयात उन्हें छोड़ देता है। वर्कआउट बैकअप जर्नल है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में जाते हैं।';
 
   @override
   String get remindBeforePrefix => 'सूचना';
@@ -1705,4 +1729,73 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'जिस दिन वर्कआउट हों, उससे पिछली शाम 21:00 पर ऐप बताता है कि कल कितने सेशन हैं और पहला कब शुरू होगा। आपके आगे के वर्कआउट और क्लाइंट के सेशन दोनों गिने जाते हैं। अलग अलार्म तब तक बंद रहता है, जब तक आप समय चुनते हुए उसे खुद न चालू करें — 10 मिनट से 2 घंटे पहले तक। अगर नोटिफ़िकेशन बंद हैं, तो ऐप फ़ोन की सेटिंग खोलने का विकल्प देता है। दोनों रिमाइंडर फ़ोन पर लगते हैं और कहीं भेजे नहीं जाते।';
+
+  @override
+  String get exportFull => 'पूरा बैकअप';
+
+  @override
+  String get exportFullTitle => 'पूरा बैकअप';
+
+  @override
+  String exportFullBody(String size) {
+    return 'यह संग्रह वर्कआउट जर्नल और अटैच किए दस्तावेज़ है ($size)। इसे शेयर करें, ताकि कॉपी सिर्फ़ फ़ोन में न रहे। हर चार हफ़्ते का रिमाइंडर अब भी छोटा वर्कआउट बैकअप भेजता है, दस्तावेज़ों के बिना।';
+  }
+
+  @override
+  String get exportFullShareText => 'IronVibe पूरा बैकअप';
+
+  @override
+  String get backupPairHint =>
+      'वर्कआउट बैकअप जर्नल है। पूरा बैकअप दस्तावेज़ जोड़ता है।';
+
+  @override
+  String get clientDocumentsTitle => 'दस्तावेज़';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'अभी कोई फ़ाइल नहीं। PDF या फ़ोटो जोड़ें: बॉडी कंपोज़िशन, रिपोर्ट, या इस क्लाइंट की कोई और चीज़।';
+
+  @override
+  String get clientDocumentsAttach => 'फ़ाइल जोड़ें';
+
+  @override
+  String get clientDocumentsMissingTitle => 'यह फ़ाइल इस फ़ोन पर नहीं है';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'नाम वर्कआउट बैकअप में रहता है। दस्तावेज़ खुद सिर्फ़ पूरे बैकअप में है।';
+
+  @override
+  String get clientDocumentsTooLarge => 'यह फ़ाइल 32 MB से बड़ी है।';
+
+  @override
+  String get clientDocumentsUnsupported => 'PDF या इमेज जोड़ें।';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'इस फ़ोन पर कोई ऐप यह फ़ाइल नहीं खोल पा रहा।';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'यह फ़ाइल हटाएँ?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'यह इस फ़ोन से मिट जाएगी।';
+
+  @override
+  String get clientAvatarAdd => 'फ़ोटो जोड़ें';
+
+  @override
+  String get clientAvatarReplace => 'फ़ोटो बदलें';
+
+  @override
+  String get clientAvatarRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get clientAvatarCrop => 'क्रॉप';
+
+  @override
+  String get clientAvatarRemoveTitle => 'फ़ोटो हटाएँ?';
+
+  @override
+  String get clientAvatarRemoveBody => 'फिर से खाली आकृति दिखेगी।';
 }

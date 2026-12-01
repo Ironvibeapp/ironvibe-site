@@ -8,16 +8,35 @@ void ironVibeOpenRhythmInsight(BuildContext context, {String? clientName}) {
   );
 }
 
+/// Quiet caption shared by the rhythm and load cards so the pair matches.
+Widget ironVibePairCardLabel(String text, IronVibePalette pal) {
+  return Text(
+    text,
+    textAlign: TextAlign.center,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: TextStyle(
+      color: pal.textMuted,
+      fontSize: 11,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 1.15,
+      height: 1,
+    ),
+  );
+}
+
 class IronVibeRhythmCard extends StatelessWidget {
   final IronVibeRhythmSnapshot snapshot;
   final VoidCallback? onTap;
   final double height;
+  final bool showLabel;
 
   const IronVibeRhythmCard({
     super.key,
     required this.snapshot,
     this.onTap,
     this.height = 128,
+    this.showLabel = false,
   });
 
   @override
@@ -28,7 +47,9 @@ class IronVibeRhythmCard extends StatelessWidget {
     final rate = NumberFormat('#0.0', locale).format(snapshot.daysPerWeek);
     final zone = ironVibeRhythmZoneColor(snapshot.daysPerWeek);
     final gauge = Container(
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 8),
+      padding: showLabel
+          ? const EdgeInsets.fromLTRB(12, 12, 12, 10)
+          : const EdgeInsets.fromLTRB(18, 10, 18, 8),
       decoration: ironVibeElevatedCardDecoration(pal),
       child: SizedBox(
         height: height,
@@ -47,23 +68,33 @@ class IronVibeRhythmCard extends StatelessWidget {
                 letterSpacing: 0.3,
               ),
             );
-            if (constraints.maxWidth < 220) {
+            if (showLabel || constraints.maxWidth < 220) {
               return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    rate,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: zone,
-                      fontSize: 34,
-                      fontWeight: FontWeight.w800,
-                      height: 1.0,
-                      letterSpacing: 0.4,
+                  if (showLabel) ...[
+                    ironVibePairCardLabel(l.rhythmCardLabel, pal),
+                    const SizedBox(height: 8),
+                  ],
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          rate,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: zone,
+                            fontSize: 34,
+                            fontWeight: FontWeight.w800,
+                            height: 1.0,
+                            letterSpacing: 0.4,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        caption,
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  caption,
                 ],
               );
             }
