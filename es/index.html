@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>(function(){try{var t=localStorage.getItem('ironvibe-site-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
-    <title data-i18n="home.metaTitle">IronVibe — diario de entrenamiento offline, sin anuncios ni suscripciones</title>
-    <meta name="description" content="Diario de entrenamiento para atletas y entrenadores: historial, progreso personal, temporizador de descanso. Funciona sin conexión, sin cuenta, sin anuncios ni suscripciones. Tus datos se quedan en el teléfono.">
+    <title data-i18n="home.metaTitle">IronVibe — app de registro de entrenamientos para atletas y entrenadores</title>
+    <meta name="description" content="App de registro de entrenamientos para atletas y entrenadores: series, repeticiones, pesos, 1RM, progreso. Sin conexión, sin cuenta, sin anuncios ni suscripciones.">
     <link rel="canonical" href="https://ironvibe.app/es/">
     <link rel="alternate" hreflang="x-default" href="https://ironvibe.app/en/">
     <link rel="alternate" hreflang="en" href="https://ironvibe.app/en/">
@@ -23,16 +23,27 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="IronVibe">
     <meta property="og:locale" content="es_ES">
-    <meta property="og:title" content="IronVibe — diario de entrenamiento offline, sin anuncios ni suscripciones">
-    <meta property="og:description" content="Diario de entrenamiento para atletas y entrenadores: historial, progreso personal, temporizador de descanso. Funciona sin conexión, sin cuenta, sin anuncios ni suscripciones. Tus datos se quedan en el teléfono.">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="hi_IN">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="uk_UA">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:title" content="IronVibe — app de registro de entrenamientos para atletas y entrenadores">
+    <meta property="og:description" content="App de registro de entrenamientos para atletas y entrenadores: series, repeticiones, pesos, 1RM, progreso. Sin conexión, sin cuenta, sin anuncios ni suscripciones.">
     <meta property="og:url" content="https://ironvibe.app/es/">
     <meta property="og:image" content="https://ironvibe.app/og-image.png?v=1">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="500">
     <meta property="og:image:alt" content="IronVibe">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="IronVibe — diario de entrenamiento offline, sin anuncios ni suscripciones">
-    <meta name="twitter:description" content="Diario de entrenamiento para atletas y entrenadores: historial, progreso personal, temporizador de descanso. Funciona sin conexión, sin cuenta, sin anuncios ni suscripciones. Tus datos se quedan en el teléfono.">
+    <meta name="twitter:title" content="IronVibe — app de registro de entrenamientos para atletas y entrenadores">
+    <meta name="twitter:description" content="App de registro de entrenamientos para atletas y entrenadores: series, repeticiones, pesos, 1RM, progreso. Sin conexión, sin cuenta, sin anuncios ni suscripciones.">
     <meta name="twitter:image" content="https://ironvibe.app/og-image.png?v=1">
     <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -48,6 +59,21 @@
         @media (min-width: 768px) {  .logo-hero { width: 11.1rem; height: 15.5rem; } }
          .logo-footer { width: 2.86rem; height: 4rem; }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "IronVibe",
+      "alternateName": "IronVibe — registro de entrenamientos",
+      "description": "App de registro de entrenamientos para atletas y entrenadores: series, repeticiones, pesos, 1RM, progreso. Sin conexión, sin cuenta, sin anuncios ni suscripciones.",
+      "url": "https://ironvibe.app/es/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Android",
+      "inLanguage": "es",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Organization", "name": "IronVibe", "url": "https://ironvibe.app/" }
+    }
+    </script>
 </head>
 <body class="flex flex-col min-h-screen iv-site">
     <nav class="iv-nav sticky top-0 z-50">
@@ -75,7 +101,7 @@
                     <img src="../logo-dark.svg?v=21" alt="" class="iv-logo iv-logo--on-dark" width="200" height="280" aria-hidden="true" />
                 </div>
             </div>
-            <h1 class="text-5xl md:text-7xl font-black tracking-widest mb-2 steel-text">IRONVIBE</h1>
+            <h1 class="text-5xl md:text-7xl font-black tracking-widest mb-2 steel-text">IRONVIBE<span class="sr-only"> — app de registro de entrenamientos para atletas y entrenadores</span></h1>
             <p class="text-lg md:text-xl slogan-text max-w-2xl mx-auto mb-3" data-i18n="home.slogan">EL VIBE DE TUS ENTRENOS</p>
             <div class="iv-fade-rule" aria-hidden="true"></div>
             <p class="iv-prose max-w-xl mx-auto mb-3" data-i18n="home.philosophy1">Nuestra filosofía es el minimalismo y la funcionalidad. Sin suscripciones, sin anuncios. Esta app es tuya. Para siempre.</p>
