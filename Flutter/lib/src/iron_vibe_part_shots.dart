@@ -98,7 +98,12 @@ class _IronVibeShotAppState extends State<IronVibeShotApp> {
   }
 
   Future<void> _settle([int ms = 900]) async {
-    await WidgetsBinding.instance.endOfFrame;
+    // endOfFrame can stall if the OS stops delivering frames (occluded or
+    // minimized window); cap the wait so the run always progresses.
+    await Future.any([
+      WidgetsBinding.instance.endOfFrame,
+      Future<void>.delayed(const Duration(seconds: 2)),
+    ]);
     await Future<void>.delayed(Duration(milliseconds: ms));
   }
 
@@ -132,6 +137,29 @@ class _IronVibeShotAppState extends State<IronVibeShotApp> {
     nav.push(MaterialPageRoute(builder: (_) => screen));
     await _shot(name);
     nav.pop();
+    await _settle(400);
+  }
+
+  /// Pushes a screen, opens the statistics/export dialog over it (the same
+  /// dialog the top-bar chart button shows), captures it, then dismisses.
+  Future<void> _pushStatsShot(
+    Widget screen,
+    bool isTrainer,
+    String name,
+  ) async {
+    final nav = ironVibeRootNavigatorKey.currentState;
+    if (nav == null) return;
+    nav.push(MaterialPageRoute(builder: (_) => screen));
+    await _settle(1000);
+    final ctx = ironVibeRootNavigatorKey.currentContext;
+    if (ctx != null) {
+      _showStatistics(ctx, isTrainer);
+      await _settle(900);
+    }
+    await _shot(name);
+    nav.pop(); // dismiss the dialog
+    await _settle(400);
+    nav.pop(); // leave the screen
     await _settle(400);
   }
 
@@ -198,6 +226,16 @@ class _IronVibeShotAppState extends State<IronVibeShotApp> {
             '${tag}_10_session',
           );
         }
+        await _pushStatsShot(
+          const AthleteScreen(),
+          false,
+          '${tag}_11_save_athlete',
+        );
+        await _pushStatsShot(
+          const TrainerScreen(),
+          true,
+          '${tag}_12_save_trainer',
+        );
       }
     }
     debugPrint('IRONSHOT done');

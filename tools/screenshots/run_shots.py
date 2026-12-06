@@ -46,7 +46,8 @@ def run_lang(lang: str) -> bool:
     try:
         for line in proc.stdout:
             line = line.rstrip()
-            if "IRONSHOT" in line:
+            low = line.lower()
+            if "IRONSHOT" in line or "exception" in low or "error" in low or "failed" in low:
                 print(f"  [{lang}] {line}", flush=True)
             if "IRONSHOT done" in line:
                 done = True
