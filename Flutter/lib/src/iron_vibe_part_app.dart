@@ -4,12 +4,17 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Не блокируем первый кадр: нативный AudioPlayer; при первом бипе всё равно await initialize().
   unawaited(IronVibeTimerSounds.initialize());
+  if (kIronVibeShotMode) await ironVibePrepareShotData();
   await DataService.loadData();
   await ironVibeLoadThemePreference();
   await ironVibeRemindersStart();
   await ironVibeRefreshReminders();
   SystemChrome.setSystemUIOverlayStyle(ironVibeSystemOverlayFor(ironVibeThemeMode.value));
-  runApp(const IronVibeApp());
+  runApp(
+    kIronVibeShotMode
+        ? const IronVibeShotApp()
+        : const IronVibeApp(),
+  );
 }
 
 class IronVibeApp extends StatelessWidget {
@@ -23,8 +28,13 @@ class IronVibeApp extends StatelessWidget {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           SystemChrome.setSystemUIOverlayStyle(ironVibeSystemOverlayFor(mode));
         });
-        return MaterialApp(
+        return ValueListenableBuilder<Locale?>(
+          valueListenable: ironVibeLocaleOverride,
+          builder: (context, shotLocale, _) {
+            return MaterialApp(
           debugShowCheckedModeBanner: false,
+          navigatorKey: ironVibeRootNavigatorKey,
+          locale: shotLocale,
           themeAnimationDuration: const Duration(milliseconds: 220),
           title: 'IronVibe',
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -49,6 +59,8 @@ class IronVibeApp extends StatelessWidget {
           darkTheme: ironVibeBuildTheme(Brightness.dark),
           themeMode: mode,
           home: const HomeScreen(),
+            );
+          },
         );
       },
     );

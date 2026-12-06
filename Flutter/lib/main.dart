@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
@@ -52,3 +53,4 @@ part 'src/iron_vibe_part_rhythm.dart';
 part 'src/iron_vibe_part_rhythm_insight.dart';
 part 'src/iron_vibe_part_muscle_load.dart';
 part 'src/iron_vibe_part_athlete.dart';
+part 'src/iron_vibe_part_shots.dart';

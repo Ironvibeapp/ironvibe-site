@@ -454,6 +454,7 @@ bool _ironVibeHasPendingReminderPlan(DateTime now) {
 /// The evening note is automatic, so permission is asked when a training day
 /// is coming up, not only when the optional pre-workout alarm is switched on.
 Future<void> ironVibeArmUpcomingReminders(BuildContext context) async {
+  if (kIronVibeShotMode) return;
   if (!_ironVibeRemindersSupported()) return;
   await ironVibeRemindersStart();
   if (!_ironVibeRemindersReady) return;

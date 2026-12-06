@@ -30,3 +30,6 @@ node_modules/
 # Local clones / deploy scratch (not part of this repo)
 ironvibe-site-push/
 ironvibe-site-work/
+
+# Kotlin/Gradle local caches inside the Android host
+Flutter/android/.kotlin/
