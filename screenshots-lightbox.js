@@ -1,5 +1,5 @@
 (function () {
-  var TOTAL = 4;
+  var TOTAL = 0;
   var lightbox = null;
   var lightboxImg = null;
   var backdrop = null;
@@ -10,9 +10,16 @@
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
+  var SUPPORTED = ["en", "ru", "ar", "de", "es", "fr", "hi", "it", "pl", "pt", "uk", "zh"];
+
+  function siteLang() {
+    var seg = window.location.pathname.replace(/\/+$/, "").split("/")[1] || "";
+    return SUPPORTED.indexOf(seg) !== -1 ? seg : "en";
+  }
+
   function urlForIndex(i) {
     var f = themeFolder();
-    return "../screenshots/" + f + "/" + i + ".jpg?v=180-" + f;
+    return "../screenshots/" + siteLang() + "/" + f + "/" + i + ".jpg?v=181-" + f;
   }
 
   function applyIndex(i) {
@@ -73,6 +80,7 @@
     lightbox = document.getElementById("lightbox");
     lightboxImg = document.getElementById("lightbox-img");
     backdrop = document.getElementById("lightbox-backdrop");
+    TOTAL = document.querySelectorAll("[data-screenshot]").length || TOTAL;
     var btnClose = document.getElementById("lightbox-close");
     var btnPrev = document.getElementById("lightbox-prev");
     var btnNext = document.getElementById("lightbox-next");

@@ -341,6 +341,28 @@ html[data-theme="dark"] body.iv-site .iv-feature-icon-wrap {
   box-shadow: 0 0 0 2px var(--iv-page), 0 0 0 4px var(--iv-ring);
 }
 
+.iv-theme-toggle.iv-theme-toggle-lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-width: 2px;
+  border-color: var(--iv-accent-strong);
+  color: var(--iv-accent-strong);
+  background: var(--iv-theme-btn-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--iv-accent-strong) 12%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.iv-theme-toggle.iv-theme-toggle-lg:hover {
+  border-color: var(--iv-accent-strong);
+  color: var(--iv-accent-strong);
+  background: var(--iv-theme-btn-hover);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--iv-accent-strong) 18%, transparent),
+    0 8px 22px rgba(0, 0, 0, 0.22);
+}
+.iv-theme-toggle.iv-theme-toggle-lg svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
 .lightbox-backdrop {
   background: var(--iv-lightbox-bg);
   backdrop-filter: blur(8px);

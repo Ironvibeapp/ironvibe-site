@@ -20,14 +20,22 @@
     } catch (e) {}
   }
 
+  var SUPPORTED_LANGS = ["en", "ru", "ar", "de", "es", "fr", "hi", "it", "pl", "pt", "uk", "zh"];
+
+  function siteLang() {
+    var seg = window.location.pathname.replace(/\/+$/, "").split("/")[1] || "";
+    return SUPPORTED_LANGS.indexOf(seg) !== -1 ? seg : "en";
+  }
+
   function syncScreenshotThumbs() {
     var dark = getTheme() === "dark";
     var folder = dark ? "dark" : "light";
+    var lang = siteLang();
     document.querySelectorAll("[data-screenshot]").forEach(function (el) {
       var n = el.getAttribute("data-screenshot");
       if (!n || !/^\d+$/.test(n)) return;
       /* Query string ties decoded image to theme (avoids stale bitmap when swapping light/dark). */
-      var url = "../screenshots/" + folder + "/" + n + ".jpg?v=180-" + folder;
+      var url = "../screenshots/" + lang + "/" + folder + "/" + n + ".jpg?v=181-" + folder;
       el.setAttribute("data-lightbox", url);
       var img = el.querySelector("img");
       if (!img) return;
