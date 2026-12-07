@@ -24,10 +24,13 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/dark/1.jpg" width="160" alt="IronVibe screenshot" />
-  <img src="screenshots/dark/2.jpg" width="160" alt="IronVibe screenshot" />
-  <img src="screenshots/dark/3.jpg" width="160" alt="IronVibe screenshot" />
-  <img src="screenshots/dark/4.jpg" width="160" alt="IronVibe screenshot" />
+  <img src="screenshots/en/dark/1.jpg" width="160" alt="IronVibe screenshot" />
+  <img src="screenshots/en/dark/2.jpg" width="160" alt="IronVibe screenshot" />
+  <img src="screenshots/en/dark/3.jpg" width="160" alt="IronVibe screenshot" />
+  <img src="screenshots/en/dark/4.jpg" width="160" alt="IronVibe screenshot" />
+</p>
+<p align="center">
+  <sub>12 screens per locale and theme under <code>screenshots/&lt;locale&gt;/&lt;light|dark&gt;/</code> — EN, RU, AR, DE, ES, FR, HI, IT, PL, PT, UK, ZH.</sub>
 </p>
 
 ## Why this repo is public

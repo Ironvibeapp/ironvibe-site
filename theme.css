@@ -539,10 +539,10 @@ body.iv-site a.iv-gh-btn .iv-gh-icon {
     width: 12.5rem;
     flex-basis: 12.5rem;
   }
-  .iv-store-row--quad .iv-btn-primary-like,
-  .iv-store-row--quad .iv-play-badge,
-  .iv-store-row--quad .iv-tg-btn,
-  .iv-store-row--quad .iv-gh-btn {
+  body.iv-site .iv-store-row--quad .iv-btn-primary-like,
+  body.iv-site .iv-store-row--quad .iv-play-badge,
+  body.iv-site .iv-store-row--quad .iv-tg-btn,
+  body.iv-site .iv-store-row--quad .iv-gh-btn {
     width: 12.5rem;
   }
   .iv-store-row--quad .iv-store-hint {
