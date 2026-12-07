@@ -74,6 +74,9 @@
       "author": { "@type": "Organization", "name": "IronVibe", "url": "https://ironvibe.app/" }
     }
     </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"hi","mainEntity":[{"@type":"Question","name":"APK कैसे इंस्टॉल करूं?","acceptedAnswer":{"@type":"Answer","text":"इस पेज पर DOWNLOAD APK पर टैप करें (या Google Play से लें)। फ़ाइल खोलें और Android कहे तो इंस्टॉल की अनुमति दें — न root न PC चाहिए। फ़ाइल लगभग 55 MB की है।"}},{"@type":"Question","name":"क्या IronVibe iPhone पर चलता है?","acceptedAnswer":{"@type":"Answer","text":"ऐप खुद सिर्फ Android के लिए है, लेकिन iPhone पर आप IronVibe को Telegram Mini App के रूप में इस्तेमाल कर सकते हैं — वही वर्कआउट लॉग, iOS और Android दोनों पर Telegram में चलता है।"}},{"@type":"Question","name":"IronVibe की कीमत कितनी है?","acceptedAnswer":{"@type":"Answer","text":"कुछ नहीं। IronVibe पूरी तरह मुफ़्त है — न सब्सक्रिप्शन, न इन-ऐप खरीदारी, न पेड प्लान, न विज्ञापन। डोनेशन वैकल्पिक हैं और सिर्फ़ प्रोजेक्ट चलाते हैं; ऐप में कोई पेड फ़ीचर नहीं है और कभी नहीं होगा।"}},{"@type":"Question","name":"क्या ऐप मेरा डेटा इकट्ठा करता है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। न खाता, न एनालिटिक्स, न विज्ञापन SDK, न क्रैश रिपोर्टिंग। आपकी ट्रेनिंग सिर्फ़ आपके डिवाइस पर रहती है, और पूरा सोर्स कोड GitHub पर सार्वजनिक है — आप खुद जाँच सकते हैं।"}},{"@type":"Question","name":"IronVibe किसके लिए है?","acceptedAnswer":{"@type":"Answer","text":"उन एथलीट्स के लिए जो सरल और ईमानदार वर्कआउट लॉग चाहते हैं — सेट, रेप्स, वज़न, 1RM और प्रगति — और उन कोचों के लिए जो कितने भी क्लाइंट संभालते हैं। हर क्लाइंट का अपना इतिहास, प्रगति और पसंदीदा होता है।"}},{"@type":"Question","name":"क्या यह बिना इंटरनेट के चलता है?","acceptedAnswer":{"@type":"Answer","text":"हाँ, पूरी तरह। सेट लिखना, टाइमर, इतिहास और आँकड़े — न इंटरनेट चाहिए, न खाता। नेटवर्क सिर्फ़ तब उपयोग होता है जब आप खुद बाहरी लिंक खोलते हैं या बैकअप फ़ाइल एक्सपोर्ट करते हैं।"}},{"@type":"Question","name":"क्या मैं अपना डेटा बैकअप कर सकता हूँ?","acceptedAnswer":{"@type":"Answer","text":"हाँ। इतिहास, पसंदीदा और मसल टैग एक ही फ़ाइल में समाते हैं जिसे आप कभी भी एक्सपोर्ट और इम्पोर्ट कर सकते हैं — ऐप के बैकअप सेक्शन से।"}},{"@type":"Question","name":"क्या सोर्स कोड ओपन है?","acceptedAnswer":{"@type":"Answer","text":"हाँ — IronVibe MIT लाइसेंस के साथ ओपन सोर्स है। Flutter ऐप और यह वेबसाइट उसी सार्वजनिक GitHub रिपॉज़िटरी में हैं। आप कोड पढ़ सकते हैं, ऐप खुद बना सकते हैं या समस्याएँ रिपोर्ट कर सकते हैं।"}}]}
+    </script>
 </head>
 <body class="flex flex-col min-h-screen iv-site">
     <nav class="iv-nav sticky top-0 z-50">
@@ -302,6 +305,46 @@
                 <a href="https://t.me/IronVibeapp" target="_blank" rel="noopener noreferrer" class="iv-support-hof-link"><span data-i18n="home.supportHofCta">Telegram पर लिखें</span></a>
             </p>
             <div id="donate-tooltip" class="iv-tooltip fixed inset-x-0 bottom-6 mx-auto w-max px-3 py-1 rounded text-xs backdrop-blur-sm iv-border hidden z-50" data-i18n="home.copied">कॉपी हो गया!</div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 iv-section-tint iv-border-y">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 steel-text" data-i18n="home.faqTitle">अक्सर पूछे जाने वाले प्रश्न</h2>
+            <div class="iv-faq-list">
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ1">APK कैसे इंस्टॉल करूं?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA1">इस पेज पर <a href="https://ironvibe.app/IronVibe-release.apk">DOWNLOAD APK</a> पर टैप करें (या Google Play से लें)। फ़ाइल खोलें और Android कहे तो इंस्टॉल की अनुमति दें — न root न PC चाहिए। फ़ाइल लगभग 55 MB की है।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ2">क्या IronVibe iPhone पर चलता है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA2">ऐप खुद सिर्फ Android के लिए है, लेकिन iPhone पर आप IronVibe को <a href="https://t.me/IronVibeapp_bot">Telegram Mini App</a> के रूप में इस्तेमाल कर सकते हैं — वही वर्कआउट लॉग, iOS और Android दोनों पर Telegram में चलता है।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ3">IronVibe की कीमत कितनी है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA3">कुछ नहीं। IronVibe पूरी तरह मुफ़्त है — न सब्सक्रिप्शन, न इन-ऐप खरीदारी, न पेड प्लान, न विज्ञापन। डोनेशन वैकल्पिक हैं और सिर्फ़ प्रोजेक्ट चलाते हैं; ऐप में कोई पेड फ़ीचर नहीं है और कभी नहीं होगा।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ4">क्या ऐप मेरा डेटा इकट्ठा करता है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA4">नहीं। न खाता, न एनालिटिक्स, न विज्ञापन SDK, न क्रैश रिपोर्टिंग। आपकी ट्रेनिंग सिर्फ़ आपके डिवाइस पर रहती है, और पूरा सोर्स कोड <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub</a> पर सार्वजनिक है — आप खुद जाँच सकते हैं।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ5">IronVibe किसके लिए है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA5">उन एथलीट्स के लिए जो सरल और ईमानदार वर्कआउट लॉग चाहते हैं — सेट, रेप्स, वज़न, 1RM और प्रगति — और उन कोचों के लिए जो कितने भी क्लाइंट संभालते हैं। हर क्लाइंट का अपना इतिहास, प्रगति और पसंदीदा होता है।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ6">क्या यह बिना इंटरनेट के चलता है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA6">हाँ, पूरी तरह। सेट लिखना, टाइमर, इतिहास और आँकड़े — न इंटरनेट चाहिए, न खाता। नेटवर्क सिर्फ़ तब उपयोग होता है जब आप खुद बाहरी लिंक खोलते हैं या बैकअप फ़ाइल एक्सपोर्ट करते हैं।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ7">क्या मैं अपना डेटा बैकअप कर सकता हूँ?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA7">हाँ। इतिहास, पसंदीदा और मसल टैग एक ही फ़ाइल में समाते हैं जिसे आप कभी भी एक्सपोर्ट और इम्पोर्ट कर सकते हैं — ऐप के बैकअप सेक्शन से।</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ8">क्या सोर्स कोड ओपन है?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA8">हाँ — IronVibe MIT लाइसेंस के साथ ओपन सोर्स है। Flutter ऐप और यह वेबसाइट उसी सार्वजनिक <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub रिपॉज़िटरी</a> में हैं। आप कोड पढ़ सकते हैं, ऐप खुद बना सकते हैं या समस्याएँ रिपोर्ट कर सकते हैं।</div>
+            </details>
+            </div>
         </div>
     </section>
 

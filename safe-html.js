@@ -10,6 +10,7 @@
     var h = String(href).trim();
     if (/^mailto:support@ironvibe\.app$/i.test(h)) return true;
     if (/^https:\/\/ironvibe\.app(?:\/|$)/i.test(h)) return true;
+    if (/^https:\/\/(?:www\.)?(?:t\.me|github\.com|play\.google\.com)\//i.test(h)) return true;
     return false;
   }
 

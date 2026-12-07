@@ -74,6 +74,9 @@
       "author": { "@type": "Organization", "name": "IronVibe", "url": "https://ironvibe.app/" }
     }
     </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pl","mainEntity":[{"@type":"Question","name":"Jak zainstalować APK?","acceptedAnswer":{"@type":"Answer","text":"Dotknij DOWNLOAD APK na tej stronie (albo pobierz ją z Google Play). Otwórz plik i zezwól na instalację, gdy Android o to poprosi — bez roota i komputera. Plik waży około 55 MB."}},{"@type":"Question","name":"Czy IronVibe działa na iPhonie?","acceptedAnswer":{"@type":"Answer","text":"Sama aplikacja jest tylko na Androida, ale na iPhonie możesz używać IronVibe jako Mini App w Telegramie — ten sam dziennik treningowy, działa w Telegramie na iOS i Androidzie."}},{"@type":"Question","name":"Ile kosztuje IronVibe?","acceptedAnswer":{"@type":"Answer","text":"Nic. IronVibe jest całkowicie darmowy — bez subskrypcji, zakupów w aplikacji, płatnych planów i reklam. Darowizny są dobrowolne i tylko podtrzymują projekt; aplikacja nie ma płatnych funkcji i nigdy ich nie będzie."}},{"@type":"Question","name":"Czy aplikacja zbiera moje dane?","acceptedAnswer":{"@type":"Answer","text":"Nie. Brak konta, analityki, SDK reklamowych i raportowania awarii. Twoje treningi zostają tylko na urządzeniu, a pełny kod źródłowy jest publiczny na GitHub — możesz to sam sprawdzić."}},{"@type":"Question","name":"Dla kogo jest IronVibe?","acceptedAnswer":{"@type":"Answer","text":"Dla sportowców, którzy chcą prostego i uczciwego dziennika treningów — serie, powtórzenia, ciężary, 1RM i postępy — oraz dla trenerów prowadzących dowolną liczbę podopiecznych. Każdy podopieczny ma własną historię, postępy i ulubione ćwiczenia."}},{"@type":"Question","name":"Czy działa bez internetu?","acceptedAnswer":{"@type":"Answer","text":"Tak, w pełni. Zapisywanie serii, timery, historia i statystyki nie wymagają internetu ani konta. Sieć jest używana tylko wtedy, gdy sam otworzysz zewnętrzny link lub wyeksportujesz plik kopii zapasowej."}},{"@type":"Question","name":"Czy mogę zrobić kopię zapasową danych?","acceptedAnswer":{"@type":"Answer","text":"Tak. Historia, ulubione i tagi mięśni mieszczą się w jednym pliku, który możesz eksportować i importować w każdej chwili — w sekcji kopii zapasowych aplikacji."}},{"@type":"Question","name":"Czy kod źródłowy jest otwarty?","acceptedAnswer":{"@type":"Answer","text":"Tak — IronVibe jest open source na licencji MIT. Aplikacja Flutter i ta strona są w tym samym publicznym repozytorium na GitHub. Możesz czytać kod, sam budować aplikację albo zgłaszać problemy."}}]}
+    </script>
 </head>
 <body class="flex flex-col min-h-screen iv-site">
     <nav class="iv-nav sticky top-0 z-50">
@@ -302,6 +305,46 @@
                 <a href="https://t.me/IronVibeapp" target="_blank" rel="noopener noreferrer" class="iv-support-hof-link"><span data-i18n="home.supportHofCta">Napisz na Telegramie</span></a>
             </p>
             <div id="donate-tooltip" class="iv-tooltip fixed inset-x-0 bottom-6 mx-auto w-max px-3 py-1 rounded text-xs backdrop-blur-sm iv-border hidden z-50" data-i18n="home.copied">Skopiowano!</div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 iv-section-tint iv-border-y">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 steel-text" data-i18n="home.faqTitle">Najczęstsze pytania</h2>
+            <div class="iv-faq-list">
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ1">Jak zainstalować APK?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA1">Dotknij <a href="https://ironvibe.app/IronVibe-release.apk">DOWNLOAD APK</a> na tej stronie (albo pobierz ją z Google Play). Otwórz plik i zezwól na instalację, gdy Android o to poprosi — bez roota i komputera. Plik waży około 55 MB.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ2">Czy IronVibe działa na iPhonie?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA2">Sama aplikacja jest tylko na Androida, ale na iPhonie możesz używać IronVibe jako <a href="https://t.me/IronVibeapp_bot">Mini App w Telegramie</a> — ten sam dziennik treningowy, działa w Telegramie na iOS i Androidzie.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ3">Ile kosztuje IronVibe?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA3">Nic. IronVibe jest całkowicie darmowy — bez subskrypcji, zakupów w aplikacji, płatnych planów i reklam. Darowizny są dobrowolne i tylko podtrzymują projekt; aplikacja nie ma płatnych funkcji i nigdy ich nie będzie.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ4">Czy aplikacja zbiera moje dane?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA4">Nie. Brak konta, analityki, SDK reklamowych i raportowania awarii. Twoje treningi zostają tylko na urządzeniu, a pełny kod źródłowy jest publiczny na <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub</a> — możesz to sam sprawdzić.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ5">Dla kogo jest IronVibe?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA5">Dla sportowców, którzy chcą prostego i uczciwego dziennika treningów — serie, powtórzenia, ciężary, 1RM i postępy — oraz dla trenerów prowadzących dowolną liczbę podopiecznych. Każdy podopieczny ma własną historię, postępy i ulubione ćwiczenia.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ6">Czy działa bez internetu?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA6">Tak, w pełni. Zapisywanie serii, timery, historia i statystyki nie wymagają internetu ani konta. Sieć jest używana tylko wtedy, gdy sam otworzysz zewnętrzny link lub wyeksportujesz plik kopii zapasowej.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ7">Czy mogę zrobić kopię zapasową danych?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA7">Tak. Historia, ulubione i tagi mięśni mieszczą się w jednym pliku, który możesz eksportować i importować w każdej chwili — w sekcji kopii zapasowych aplikacji.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ8">Czy kod źródłowy jest otwarty?</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA8">Tak — IronVibe jest open source na licencji MIT. Aplikacja Flutter i ta strona są w tym samym publicznym <a href="https://github.com/Ironvibeapp/ironvibe-site">repozytorium na GitHub</a>. Możesz czytać kod, sam budować aplikację albo zgłaszać problemy.</div>
+            </details>
+            </div>
         </div>
     </section>
 

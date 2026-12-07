@@ -74,6 +74,9 @@
       "author": { "@type": "Organization", "name": "IronVibe", "url": "https://ironvibe.app/" }
     }
     </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"كيف أثبّت ملف APK؟","acceptedAnswer":{"@type":"Answer","text":"اضغط على DOWNLOAD APK في هذه الصفحة (أو حمّله من Google Play). افتح الملف واسمح بالتثبيت عندما يطلب Android — لا حاجة إلى root أو كمبيوتر. حجم الملف نحو 55 ميغابايت."}},{"@type":"Question","name":"هل يعمل IronVibe على iPhone؟","acceptedAnswer":{"@type":"Answer","text":"التطبيق نفسه لأندرويد فقط، لكن على iPhone يمكنك استخدام IronVibe عبر Mini App في تيليجرام — نفس سجل التمارين، ويعمل داخل تيليجرام على iOS وأندرويد."}},{"@type":"Question","name":"كم تكلفة IronVibe؟","acceptedAnswer":{"@type":"Answer","text":"لا شيء. IronVibe مجاني تمامًا — بلا اشتراكات أو مشتريات داخل التطبيق أو خطط مدفوعة أو إعلانات. التبرعات اختيارية وتدعم المشروع فقط؛ التطبيق لا يحتوي ميزات مدفوعة ولن يحتويها أبدًا."}},{"@type":"Question","name":"هل يجمع التطبيق بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"لا. لا حساب ولا تحليلات ولا حزم إعلانية ولا تقارير أعطال. تمارينك تبقى على جهازك فقط، والكود المصدري الكامل عام على GitHub — يمكنك التحقق بنفسك."}},{"@type":"Question","name":"لمن صُمم IronVibe؟","acceptedAnswer":{"@type":"Answer","text":"للرياضيين الذين يريدون سجل تمارين بسيطًا وصادقًا — المجموعات والتكرارات والأوزان وأقصى وزن 1RM والتقدم — وللمدربين الذين يديرون أي عدد من العملاء. لكل عميل سجلّه وتقدّمه ومفضلاته."}},{"@type":"Question","name":"هل يعمل بدون إنترنت؟","acceptedAnswer":{"@type":"Answer","text":"نعم، بالكامل. تسجيل المجموعات والمؤقتات والسجل والإحصائيات لا يتطلب إنترنتًا ولا حسابًا. تُستخدم الشبكة فقط عندما تفتح أنت رابطًا خارجيًا أو تصدّر ملف نسخة احتياطية."}},{"@type":"Question","name":"هل يمكنني أخذ نسخة احتياطية من بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"نعم. السجل والمفضلة ووسوم العضلات تتسع في ملف واحد يمكنك تصديره واستيراده في أي وقت — من قسم النسخ الاحتياطي في التطبيق."}},{"@type":"Question","name":"هل الكود المصدري مفتوح؟","acceptedAnswer":{"@type":"Answer","text":"نعم — IronVibe مفتوح المصدر برخصة MIT. تطبيق Flutter وهذا الموقع في مستودع GitHub العام نفسه. يمكنك قراءة الكود أو بناء التطبيق بنفسك أو الإبلاغ عن المشكلات."}}]}
+    </script>
 </head>
 <body class="flex flex-col min-h-screen iv-site">
     <nav class="iv-nav sticky top-0 z-50">
@@ -302,6 +305,46 @@
                 <a href="https://t.me/IronVibeapp" target="_blank" rel="noopener noreferrer" class="iv-support-hof-link"><span data-i18n="home.supportHofCta">راسلنا على تيليجرام</span></a>
             </p>
             <div id="donate-tooltip" class="iv-tooltip fixed inset-x-0 bottom-6 mx-auto w-max px-3 py-1 rounded text-xs backdrop-blur-sm iv-border hidden z-50" data-i18n="home.copied">تم النسخ!</div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 iv-section-tint iv-border-y">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 steel-text" data-i18n="home.faqTitle">الأسئلة الشائعة</h2>
+            <div class="iv-faq-list">
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ1">كيف أثبّت ملف APK؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA1">اضغط على <a href="https://ironvibe.app/IronVibe-release.apk">DOWNLOAD APK</a> في هذه الصفحة (أو حمّله من Google Play). افتح الملف واسمح بالتثبيت عندما يطلب Android — لا حاجة إلى root أو كمبيوتر. حجم الملف نحو 55 ميغابايت.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ2">هل يعمل IronVibe على iPhone؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA2">التطبيق نفسه لأندرويد فقط، لكن على iPhone يمكنك استخدام IronVibe عبر <a href="https://t.me/IronVibeapp_bot">Mini App في تيليجرام</a> — نفس سجل التمارين، ويعمل داخل تيليجرام على iOS وأندرويد.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ3">كم تكلفة IronVibe؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA3">لا شيء. IronVibe مجاني تمامًا — بلا اشتراكات أو مشتريات داخل التطبيق أو خطط مدفوعة أو إعلانات. التبرعات اختيارية وتدعم المشروع فقط؛ التطبيق لا يحتوي ميزات مدفوعة ولن يحتويها أبدًا.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ4">هل يجمع التطبيق بياناتي؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA4">لا. لا حساب ولا تحليلات ولا حزم إعلانية ولا تقارير أعطال. تمارينك تبقى على جهازك فقط، والكود المصدري الكامل عام على <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub</a> — يمكنك التحقق بنفسك.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ5">لمن صُمم IronVibe؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA5">للرياضيين الذين يريدون سجل تمارين بسيطًا وصادقًا — المجموعات والتكرارات والأوزان وأقصى وزن 1RM والتقدم — وللمدربين الذين يديرون أي عدد من العملاء. لكل عميل سجلّه وتقدّمه ومفضلاته.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ6">هل يعمل بدون إنترنت؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA6">نعم، بالكامل. تسجيل المجموعات والمؤقتات والسجل والإحصائيات لا يتطلب إنترنتًا ولا حسابًا. تُستخدم الشبكة فقط عندما تفتح أنت رابطًا خارجيًا أو تصدّر ملف نسخة احتياطية.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ7">هل يمكنني أخذ نسخة احتياطية من بياناتي؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA7">نعم. السجل والمفضلة ووسوم العضلات تتسع في ملف واحد يمكنك تصديره واستيراده في أي وقت — من قسم النسخ الاحتياطي في التطبيق.</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ8">هل الكود المصدري مفتوح؟</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA8">نعم — IronVibe مفتوح المصدر برخصة MIT. تطبيق Flutter وهذا الموقع في <a href="https://github.com/Ironvibeapp/ironvibe-site">مستودع GitHub العام</a> نفسه. يمكنك قراءة الكود أو بناء التطبيق بنفسك أو الإبلاغ عن المشكلات.</div>
+            </details>
+            </div>
         </div>
     </section>
 

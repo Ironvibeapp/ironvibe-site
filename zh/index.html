@@ -74,6 +74,9 @@
       "author": { "@type": "Organization", "name": "IronVibe", "url": "https://ironvibe.app/" }
     }
     </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh","mainEntity":[{"@type":"Question","name":"如何安装 APK？","acceptedAnswer":{"@type":"Answer","text":"点击本页的 DOWNLOAD APK（或从 Google Play 获取）。打开文件，Android 询问时允许安装即可——无需 root 或电脑。文件约 55 MB。"}},{"@type":"Question","name":"IronVibe 能在 iPhone 上用吗？","acceptedAnswer":{"@type":"Answer","text":"应用本身仅支持 Android，但在 iPhone 上你可以通过 Telegram 小程序 使用 IronVibe——同样的训练日志，在 iOS 和 Android 的 Telegram 中都能运行。"}},{"@type":"Question","name":"IronVibe 多少钱？","acceptedAnswer":{"@type":"Answer","text":"免费。IronVibe 完全免费——没有订阅、应用内购买、付费套餐或广告。捐赠纯属自愿，只为支持项目；应用没有任何付费功能，也永远不会有。"}},{"@type":"Question","name":"应用会收集我的数据吗？","acceptedAnswer":{"@type":"Answer","text":"不会。没有账号、没有分析、没有广告 SDK、没有崩溃上报。你的训练记录只保存在设备上，完整源代码在 GitHub 上公开——你可以自己验证。"}},{"@type":"Question","name":"IronVibe 适合谁？","acceptedAnswer":{"@type":"Answer","text":"适合想要简单诚实训练日志的运动员——组数、次数、重量、1RM 和进度——也适合管理任意数量学员的教练。每位学员都有自己的历史、进度和收藏。"}},{"@type":"Question","name":"离线能用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，完全离线。记录组数、计时器、历史和统计都不需要网络和账号。只有当你自己打开外部链接或导出备份文件时才会联网。"}},{"@type":"Question","name":"我可以备份数据吗？","acceptedAnswer":{"@type":"Answer","text":"可以。历史记录、收藏和肌群标签都能装进一个文件，你可以随时导出和导入——在应用的备份板块里。"}},{"@type":"Question","name":"源代码开放吗？","acceptedAnswer":{"@type":"Answer","text":"开放。IronVibe 采用 MIT 许可证开源。Flutter 应用和这个网站都在同一个公开的 GitHub 仓库中。你可以阅读代码、自己编译应用或提交问题。"}}]}
+    </script>
 </head>
 <body class="flex flex-col min-h-screen iv-site">
     <nav class="iv-nav sticky top-0 z-50">
@@ -302,6 +305,46 @@
                 <a href="https://t.me/IronVibeapp" target="_blank" rel="noopener noreferrer" class="iv-support-hof-link"><span data-i18n="home.supportHofCta">在 Telegram 上联系我们</span></a>
             </p>
             <div id="donate-tooltip" class="iv-tooltip fixed inset-x-0 bottom-6 mx-auto w-max px-3 py-1 rounded text-xs backdrop-blur-sm iv-border hidden z-50" data-i18n="home.copied">已复制！</div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 iv-section-tint iv-border-y">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 steel-text" data-i18n="home.faqTitle">常见问题</h2>
+            <div class="iv-faq-list">
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ1">如何安装 APK？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA1">点击本页的 <a href="https://ironvibe.app/IronVibe-release.apk">DOWNLOAD APK</a>（或从 Google Play 获取）。打开文件，Android 询问时允许安装即可——无需 root 或电脑。文件约 55 MB。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ2">IronVibe 能在 iPhone 上用吗？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA2">应用本身仅支持 Android，但在 iPhone 上你可以通过 <a href="https://t.me/IronVibeapp_bot">Telegram 小程序</a> 使用 IronVibe——同样的训练日志，在 iOS 和 Android 的 Telegram 中都能运行。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ3">IronVibe 多少钱？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA3">免费。IronVibe 完全免费——没有订阅、应用内购买、付费套餐或广告。捐赠纯属自愿，只为支持项目；应用没有任何付费功能，也永远不会有。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ4">应用会收集我的数据吗？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA4">不会。没有账号、没有分析、没有广告 SDK、没有崩溃上报。你的训练记录只保存在设备上，完整源代码在 <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub</a> 上公开——你可以自己验证。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ5">IronVibe 适合谁？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA5">适合想要简单诚实训练日志的运动员——组数、次数、重量、1RM 和进度——也适合管理任意数量学员的教练。每位学员都有自己的历史、进度和收藏。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ6">离线能用吗？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA6">可以，完全离线。记录组数、计时器、历史和统计都不需要网络和账号。只有当你自己打开外部链接或导出备份文件时才会联网。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ7">我可以备份数据吗？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA7">可以。历史记录、收藏和肌群标签都能装进一个文件，你可以随时导出和导入——在应用的备份板块里。</div>
+            </details>
+            <details class="iv-faq-item">
+                <summary data-i18n="home.faqQ8">源代码开放吗？</summary>
+                <div class="iv-faq-answer iv-prose" data-i18n-html="home.faqA8">开放。IronVibe 采用 MIT 许可证开源。Flutter 应用和这个网站都在同一个公开的 <a href="https://github.com/Ironvibeapp/ironvibe-site">GitHub 仓库</a>中。你可以阅读代码、自己编译应用或提交问题。</div>
+            </details>
+            </div>
         </div>
     </section>
 

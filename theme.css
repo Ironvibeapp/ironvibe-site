@@ -825,3 +825,58 @@ html[data-theme="dark"] .iv-legend-roll.iv-legend-roll--alpha-squad .iv-alpha-tg
   letter-spacing: 0.12em;
 }
 
+
+/* FAQ accordion (native <details>, no JS) */
+.iv-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.iv-faq-item {
+  border: 1px solid var(--iv-card-border);
+  border-radius: 14px;
+  background: var(--iv-card);
+  box-shadow: var(--iv-card-shadow);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+.iv-faq-item:hover {
+  background: var(--iv-card-hover);
+  border-color: rgba(196, 160, 106, 0.5);
+}
+.iv-faq-item summary {
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  color: var(--iv-heading);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.iv-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.iv-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--iv-text-soft);
+  transition: transform 0.2s ease;
+}
+.iv-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+.iv-faq-answer {
+  padding: 0 1.25rem 1.1rem;
+  color: var(--iv-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.iv-faq-answer a {
+  color: var(--iv-heading);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
