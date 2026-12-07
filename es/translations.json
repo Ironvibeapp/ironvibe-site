@@ -75,7 +75,8 @@
     "faqA7": "Sí. El historial, los favoritos y las etiquetas musculares caben en un solo archivo que puedes exportar e importar cuando quieras — en la sección de copia de seguridad de la app.",
     "faqQ8": "¿El código fuente es abierto?",
     "faqA8": "Sí — IronVibe es software libre con licencia MIT. La app en Flutter y este sitio están en el mismo <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">repositorio público de GitHub</a>. Puedes leer el código, compilar la app tú mismo o reportar problemas.",
-    "footerReleases": "Versiones"
+    "footerReleases": "Versiones",
+    "githubAria": "Abrir las versiones de IronVibe en GitHub"
   },
   "privacy": {
     "metaTitle": "Política de privacidad — IronVibe",

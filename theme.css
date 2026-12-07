@@ -20,6 +20,9 @@
   --iv-tg-text: #14719e;
   --iv-tg-border: rgba(20, 113, 158, 0.5);
   --iv-tg-hover: rgba(20, 113, 158, 0.08);
+  --iv-gh-text: #1f2328;
+  --iv-gh-border: rgba(31, 35, 40, 0.4);
+  --iv-gh-hover: rgba(31, 35, 40, 0.07);
   --iv-hero-glow: rgba(196, 160, 106, 0.28);
   --iv-hero-steel: rgba(42, 49, 64, 0.06);
   --iv-logo-on-light: block;
@@ -69,6 +72,9 @@ html[data-theme="dark"] {
   --iv-tg-text: #57bdea;
   --iv-tg-border: rgba(87, 189, 234, 0.45);
   --iv-tg-hover: rgba(87, 189, 234, 0.12);
+  --iv-gh-text: #e6edf3;
+  --iv-gh-border: rgba(230, 237, 243, 0.4);
+  --iv-gh-hover: rgba(230, 237, 243, 0.1);
   --iv-hero-glow: rgba(196, 160, 106, 0.22);
   --iv-hero-steel: rgba(232, 236, 242, 0.04);
   --iv-logo-on-light: none;
@@ -493,6 +499,58 @@ body.iv-site a.iv-tg-btn .iv-tg-icon {
   width: 1.35rem;
   height: 1.35rem;
   flex-shrink: 0;
+}
+/* GitHub Releases: same outline treatment as the Telegram button. */
+body.iv-site a.iv-gh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 14.5rem;
+  min-height: 3.5rem;
+  height: 3.5rem;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--iv-gh-text) !important;
+  border: 1.1px solid var(--iv-gh-border);
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+body.iv-site a.iv-gh-btn:hover {
+  background: var(--iv-gh-hover);
+  border-color: var(--iv-gh-text);
+}
+body.iv-site a.iv-gh-btn .iv-gh-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+}
+/* Four store buttons in one row on desktop: narrower items so nothing wraps. */
+@media (min-width: 1024px) {
+  .iv-store-row--quad {
+    gap: 1.5rem 1.75rem;
+  }
+  .iv-store-row--quad .iv-store-item {
+    width: 12.5rem;
+    flex-basis: 12.5rem;
+  }
+  .iv-store-row--quad .iv-btn-primary-like,
+  .iv-store-row--quad .iv-play-badge,
+  .iv-store-row--quad .iv-tg-btn,
+  .iv-store-row--quad .iv-gh-btn {
+    width: 12.5rem;
+  }
+  .iv-store-row--quad .iv-store-hint {
+    max-width: 12rem;
+  }
+  .iv-store-row--quad .iv-play-badge img {
+    height: 4.8rem;
+  }
 }
 body.iv-site a.iv-btn-primary-like:hover {
   filter: brightness(1.06);
