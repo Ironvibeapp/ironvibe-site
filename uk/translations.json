@@ -76,7 +76,8 @@
     "faqQ8": "Чи відкритий вихідний код?",
     "faqA8": "Так — IronVibe поширюється за ліцензією MIT. Flutter-застосунок і цей сайт лежать в одному публічному <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">репозиторії на GitHub</a>. Можна читати код, збирати застосунок самому або повідомляти про помилки.",
     "footerReleases": "Релізи",
-    "githubAria": "Відкрити релізи IronVibe на GitHub"
+    "githubAria": "Відкрити релізи IronVibe на GitHub",
+    "footerTelegramChannel": "Telegram-канал"
   },
   "privacy": {
     "metaTitle": "Політика конфіденційності — IronVibe",

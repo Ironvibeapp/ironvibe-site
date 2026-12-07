@@ -76,7 +76,8 @@
     "faqQ8": "هل الكود المصدري مفتوح؟",
     "faqA8": "نعم — IronVibe مفتوح المصدر برخصة MIT. تطبيق Flutter وهذا الموقع في <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">مستودع GitHub العام</a> نفسه. يمكنك قراءة الكود أو بناء التطبيق بنفسك أو الإبلاغ عن المشكلات.",
     "footerReleases": "الإصدارات",
-    "githubAria": "فتح إصدارات IronVibe على GitHub"
+    "githubAria": "فتح إصدارات IronVibe على GitHub",
+    "footerTelegramChannel": "قناة تيليجرام"
   },
   "privacy": {
     "metaTitle": "سياسة الخصوصية — IronVibe",

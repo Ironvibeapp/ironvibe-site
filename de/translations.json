@@ -76,7 +76,8 @@
     "faqQ8": "Ist der Quellcode offen?",
     "faqA8": "Ja — IronVibe ist Open Source unter MIT-Lizenz. Die Flutter-App und diese Website liegen im selben öffentlichen <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">GitHub-Repository</a>. Du kannst den Code lesen, die App selbst bauen oder Issues melden.",
     "footerReleases": "Releases",
-    "githubAria": "IronVibe-Releases auf GitHub öffnen"
+    "githubAria": "IronVibe-Releases auf GitHub öffnen",
+    "footerTelegramChannel": "Telegram-Kanal"
   },
   "privacy": {
     "metaTitle": "Datenschutzerklärung – IronVibe",
