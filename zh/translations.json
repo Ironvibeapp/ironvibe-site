@@ -74,7 +74,8 @@
     "faqQ7": "我可以备份数据吗？",
     "faqA7": "可以。历史记录、收藏和肌群标签都能装进一个文件，你可以随时导出和导入——在应用的备份板块里。",
     "faqQ8": "源代码开放吗？",
-    "faqA8": "开放。IronVibe 采用 MIT 许可证开源。Flutter 应用和这个网站都在同一个公开的 <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">GitHub 仓库</a>中。你可以阅读代码、自己编译应用或提交问题。"
+    "faqA8": "开放。IronVibe 采用 MIT 许可证开源。Flutter 应用和这个网站都在同一个公开的 <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">GitHub 仓库</a>中。你可以阅读代码、自己编译应用或提交问题。",
+    "footerReleases": "发布"
   },
   "privacy": {
     "metaTitle": "隐私政策 — IronVibe",

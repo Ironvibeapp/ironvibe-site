@@ -74,7 +74,8 @@
     "faqQ7": "Posso fare un backup dei miei dati?",
     "faqA7": "Sì. Cronologia, preferiti e tag muscolari stanno in un unico file che puoi esportare e importare quando vuoi — nella sezione backup dell'app.",
     "faqQ8": "Il codice sorgente è aperto?",
-    "faqA8": "Sì — IronVibe è open source con licenza MIT. L'app Flutter e questo sito sono nello stesso <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">repository pubblico su GitHub</a>. Puoi leggere il codice, compilare l'app da solo o segnalare problemi."
+    "faqA8": "Sì — IronVibe è open source con licenza MIT. L'app Flutter e questo sito sono nello stesso <a href=\"https://github.com/Ironvibeapp/ironvibe-site\">repository pubblico su GitHub</a>. Puoi leggere il codice, compilare l'app da solo o segnalare problemi.",
+    "footerReleases": "Release"
   },
   "privacy": {
     "metaTitle": "Informativa sulla privacy — IronVibe",

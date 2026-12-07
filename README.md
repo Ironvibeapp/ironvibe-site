@@ -71,6 +71,13 @@ flutter run
 
 Current version: **1.9.6** (`1.9.6+96`). Release builds: see [`Flutter/BUILD_AAB.md`](Flutter/BUILD_AAB.md). Signing keys stay on the maintainer machine; they are not in git.
 
+## Download
+
+- **Android APK:** [latest GitHub Release](https://github.com/Ironvibeapp/ironvibe-site/releases/latest) — direct install, no store needed
+- **Google Play:** [IronVibe on Google Play](https://play.google.com/store/apps/details?id=com.ironvibe.app)
+- **iPhone / Telegram:** [IronVibe Mini App](https://t.me/IronVibeapp_bot)
+- **Website:** [ironvibe.app](https://ironvibe.app)
+
 ## Website
 
 The live site is a static multilingual landing page (EN, RU, AR, DE, ES, FR, HI, IT, PL, PT, UK, ZH) plus a privacy page. No accounts, no server-side forms, no cookies, no analytics. Donation addresses live in the `#support` section of each landing page; `/<locale>/donate/` only redirects there.
